@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#17497f">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DAK Healthcare">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" href="/icons/logo.svg" type="image/svg+xml">
+<title>Quality Pathway India</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  calm, trustworthy public-health guide; work-grade clarity with warmth
+   IDEA   a facility's certification passport: a route of ten stamped stations ending in a seal
+   PICTURE the road to certification drawn as one bold route, stations stamped in turn, saffron seal at the end
+   COLOUR deep teal #0b5563 field, white panels, saffron #f2841b for the seal and the current step
+   TYPE   Mukta 800 display + Mukta text (Indian type family)
+   LAYOUT top band: module switch + title + facility picker; route full width beneath; then steps, kit, criteria, FAQ */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1d22);--ink:light-dark(#10262c,#e7f1f2);--mute:light-dark(#4d6268,#a9bec2);--teal:#0b5563;--teal2:light-dark(#e5f1f2,#123139);--line:light-dark(#d5e3e5,#24464e);--sun:#f2841b;--panel:light-dark(#ffffff,#0f272d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Mukta,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.top{background:var(--teal);color:#fff;padding-bottom:0}
+header.top.nr{padding-bottom:clamp(28px,4vw,56px)}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.brand{font-weight:800;font-size:19px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.brand svg{width:30px;height:30px}
+.mods{display:flex;gap:6px;background:rgba(255,255,255,.12);padding:4px;border-radius:999px}
+.mods button{font:inherit;font-weight:700;font-size:16px;border:0;border-radius:999px;padding:8px 18px;min-height:44px;background:transparent;color:#fff;cursor:pointer}
+.mods button[aria-pressed=true]{background:#fff;color:var(--teal)}
+.mods button:focus-visible,.fac button:focus-visible,summary:focus-visible,.doc:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:28px 0 10px;text-wrap:balance;font-weight:800;max-width:20ch}
+.lead{font-size:18px;max-width:62ch;margin:0 0 22px;color:#d8ecee}
+.fac{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.fac button{font:inherit;font-size:16px;font-weight:500;min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid rgba(255,255,255,.45);background:transparent;color:#fff;cursor:pointer}
+.fac button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#1b1104;font-weight:700}
+.route{position:relative;height:200px;margin:0 calc(-1*max(5vw,16px));background:linear-gradient(#0b5563,#0a4b57)}
+.route svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:Mukta,sans-serif}
+h2{font-size:clamp(28px,3.4vw,38px);line-height:1.08;letter-spacing:-.02em;margin:0 0 8px;font-weight:800;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 24px;max-width:70ch}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;counter-reset:s}
+.step{border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;background:var(--panel);display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;align-content:start}
+.step>*:not(.n){grid-column:2}
+.step .n{grid-column:1;grid-row:1/4;width:44px;height:44px;border-radius:50%;background:var(--teal2);color:var(--teal);display:grid;place-items:center;font-weight:800;font-size:19px;border:2px solid var(--teal)}
+:root[data-theme=dark] .step .n{color:#9fd6dc;border-color:#3f8d97}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .step .n{color:#9fd6dc;border-color:#3f8d97}}
+.step h3{margin:0;font-size:19px;line-height:1.25}
+.step p{margin:2px 0 6px;color:var(--mute);font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:14px;line-height:1.35;text-decoration:none;padding:4px 10px;border-radius:12px;background:var(--teal2);border:1px solid var(--line);max-width:100%}
+.chip:hover{border-color:var(--teal)}
+.alt{background:var(--teal2)}
+.kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}
+.area{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.area h3{margin:0 0 8px;font-size:19px;display:flex;gap:10px;align-items:baseline}
+.area h3 b{font-size:15px;background:var(--teal);color:#fff;border-radius:6px;padding:0 8px}
+.doc{display:flex;gap:10px;justify-content:space-between;align-items:baseline;padding:8px 0;border-top:1px solid var(--line);text-decoration:none}
+.doc:first-of-type{border-top:0}
+.doc span{font-size:16px}
+.doc small{color:var(--mute);font-size:13px;flex:0 0 auto;max-width:34%;text-align:right;line-height:1.3}
+.doc:hover span{text-decoration:underline}
+.soon{border:1.5px dashed var(--line);border-radius:14px;padding:22px;background:var(--panel)}
+.soon h3{margin:0 0 6px}
+.soon ul{margin:8px 0 0;padding-left:20px;columns:2 260px}
+.note{font-size:15px;color:var(--mute);margin-top:14px}
+.tblw{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:10px 14px;border-top:1px solid var(--line);vertical-align:top}
+thead th{border-top:0;background:var(--teal);color:#fff;font-weight:700}
+td:first-child{font-weight:500}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:14px;margin-top:18px}
+.prog{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.prog h3{margin:0 0 6px;font-size:21px}
+.prog p{margin:0 0 8px;color:var(--mute)}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{font-weight:700;font-size:15px;padding:4px 12px;border-radius:999px;white-space:nowrap}
+details{border-top:1px solid var(--line);padding:4px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;font-size:18px;padding:12px 0;min-height:44px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--sun);font-size:24px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{margin:0 0 14px;max-width:75ch;color:var(--mute)}
+.faqbox #faqList{max-width:900px}
+footer{background:var(--teal);color:#d8ecee;font-size:15px}
+footer b{color:#fff}
+footer p{margin:0 0 8px;max-width:80ch}
+[hidden]{display:none!important}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.pcard{display:grid;grid-template-columns:2fr 1fr;gap:20px;margin-bottom:8px}.pcard ul{margin:0;padding-left:20px;color:var(--mute)}.pcard li{margin:4px 0}
+.ptime{background:var(--teal);color:#fff;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}.ptime b{font-size:19px}.ptime span{font-size:14px;color:#d8ecee}
+@media(max-width:700px){.pcard{grid-template-columns:1fr}}
+.legal details summary{font-size:16px;color:#fff}.legal details{border-color:rgba(255,255,255,.2)}.legal details p{color:#d8ecee}
+@media print{body{display:none}}
+.sh{font-size:21px;margin:22px 0 12px}
+.mt{margin-top:14px}
+.note a{overflow-wrap:anywhere}
+.route{overflow:hidden}
+@media(max-width:600px){.route{height:250px}table{font-size:14px}th,td{padding:8px}.mods button{padding:8px 13px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top band">
+  <div class="wrap">
+    <div class="bar">
+      <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#f2841b"/><path d="M13 8h6v5h5v6h-5v5h-6v-5H8v-6h5z" fill="#fff"/></svg>Quality Pathway India</div>
+      <div class="mods" role="group" aria-label="Choose framework">
+        <button id="m-nqas" data-m="nqas" aria-pressed="true">NQAS</button>
+        <button id="m-nabh" data-m="nabh" aria-pressed="false">NABH</button>
+        <button id="m-jci" data-m="jci" aria-pressed="false">JCI</button>
+      </div>
+    </div>
+    <h1 id="ttl">From step 1 to NQAS certification</h1>
+    <p class="lead" id="lead">Free, ready-to-adapt Word templates for every Area of Concern, with LaQshya and MusQan built in. Pick your facility to see your kit.</p>
+    <div class="fac" id="fac" role="group" aria-label="Choose facility type"></div>
+    <div class="fac" id="prog" role="group" aria-label="Choose NABH programme" hidden></div>
+    <div class="route" id="route" aria-label="Ten steps to certification"><svg id="rsvg" role="img"></svg></div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="steps-sec">
+  <div class="wrap">
+    <h2 id="steps">Ten steps, and the documents for each</h2>
+    <p class="sub" id="stepsSub">Most facilities that follow these steps are ready for state assessment in 4 to 6 months. Each step links to the templates you need.</p>
+    <div class="steps" id="stepList"></div>
+  </div>
+</section>
+
+<section class="band alt" id="kit-sec">
+  <div class="wrap">
+    <h2 id="kitTitle">Your kit</h2>
+    <p class="sub" id="kitSub"></p>
+    <div id="kit"></div>
+    <p class="note" id="wordNote">Every file is an editable Word document. Open it, choose Download, add your facility's name and adapt it to what your staff actually do. Score yourself only with the official NHSRC department checklists.</p>
+  </div>
+</section>
+
+<section class="band" id="criteria">
+  <div class="wrap">
+    <h2>What you need to pass national certification</h2>
+    <p class="sub">All six criteria must be met. State certification uses lower bars (65% aggregate). Confirm current criteria with your State Quality Assurance Unit.</p>
+    <div class="tblw"><table>
+      <thead><tr><th>Criterion</th><th>District Hospital</th><th>SDH / CHC</th><th>PHC / UPHC</th></tr></thead>
+      <tbody>
+        <tr><td>Aggregate facility score</td><td>≥ 70%</td><td>≥ 70%</td><td>≥ 70%</td></tr>
+        <tr><td>Each department</td><td>≥ 70%</td><td>≥ 70%</td><td>Not applicable</td></tr>
+        <tr><td>Each Area of Concern</td><td>≥ 70%</td><td>≥ 70%</td><td>≥ 60%</td></tr>
+        <tr><td>Core standards</td><td>A2, B5, D10 above 70%</td><td>A2, B5, D8 above 60%</td><td>A2, B4, F6 (PHC) or F4 (UPHC) ≥ 60%</td></tr>
+        <tr><td>Each individual standard</td><td>≥ 50%</td><td>≥ 50%</td><td>≥ 50%</td></tr>
+        <tr><td>Patient satisfaction</td><td>70% or Likert 3.5</td><td>65% or 3.2</td><td>60% or 3.0</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">AAM Sub-centre: aggregate and each service package ≥ 70%, each Area of Concern ≥ 60%, standards A1, D3, D4, D5 and G2 ≥ 60%, each standard ≥ 50%, Mera Aspataal score ≥ 60. National certificates are valid for 3 years with yearly state surveillance.</p>
+    <div class="two">
+      <div class="prog"><h3>LaQshya: labour room and maternity OT</h3><p>Assessed with the NQAS Labour Room and Maternity OT checklists. Targets include Safe Childbirth Checklist and real-time partograph in every delivery, a birth companion, and fewer PPH and eclampsia deaths.</p><div class="badges"><span class="badge" style="background:#e4e8ee;color:#2a3442">Platinum above 90%</span><span class="badge" style="background:#f6d77a;color:#3a2a00">Gold above 80%</span><span class="badge" style="background:#d9dde2;color:#2a3442">Silver above 70%</span></div></div>
+      <div class="prog"><h3>MusQan: child-friendly services</h3><p>Covers care from birth to 12 years in Paediatric OPD, Paediatric Ward, SNCU or NBSU and NRC. Needs NQAS certification of those departments at 70% or more, 75% of facility targets met, and at least 80% of parents satisfied.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="kpi">
+  <div class="wrap">
+    <h2 id="kpiTitle">Key performance indicators</h2>
+    <p class="sub" id="kpiSub"></p>
+    <div class="tblw"><table><thead><tr><th>Group</th><th>Indicator</th><th>How to calculate</th><th>Frequency</th></tr></thead><tbody id="kpiBody"></tbody></table></div>
+  </div>
+</section>
+<section class="band alt" id="faq">
+  <div class="wrap faqbox">
+    <h2>Frequently asked questions</h2>
+    <p class="sub">Answers to what quality teams ask most often.</p>
+    <div id="faqList"></div>
+  </div>
+</section>
+<section class="band" id="about">
+  <div class="wrap">
+    <h2>About the author</h2>
+    <div class="two">
+      <div class="prog"><h3>Dhanista</h3><p>Hospital Chief Operating Officer working in hospital operations, quality and accreditation. Prepared this toolkit as a free contribution to quality in Indian healthcare.</p></div>
+      <div class="prog"><h3>DAK HealthCare Consultancy</h3><p>Founded in Chennai in 2018 by Dhanista and Dr. B. Krishnamurthy (MD, DA, FRCA), a former NABH principal assessor. DAK helps hospitals with NABH, NQAS, JCI and other accreditations, cost control, profitability and smoother processes. <i>Reliably different.</i></p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p><b>© 2026 Dhanista and DAK HealthCare Consultancy Pvt. Ltd. All rights reserved.</b> Prepared and maintained by Dhanista as a contribution to quality in Indian healthcare.</p>
+    <p id="foot">Independent resource based on publicly available NHSRC guidance.</p>
+    <div class="legal">
+      <details><summary>Terms of use</summary><p>You may view this site and download the templates to use inside your own facility, adapting them to your practice. You may not copy, republish, sell, rebrand or distribute this site, its text, design or templates, in whole or in part, without written permission from the copyright holders. Templates are provided as is, without warranty.</p></details>
+      <details><summary>Disclaimer</summary><p>This is an independent educational resource. It is not an official publication of, and is not endorsed by, NHSRC, the Ministry of Health and Family Welfare, NABH, the Quality Council of India or Joint Commission International. Accreditation and certification decisions are made only by those bodies. Clinical templates are samples: they must be reviewed, adapted to current national guidelines and approved by your own clinicians before use, and they are not a substitute for clinical judgement. Always follow the current official standards and guidance.</p></details>
+      <details><summary>Copyright and trademarks</summary><p>NQAS, LaQshya, MusQan and Kayakalp are programmes of the Government of India. NABH is a constituent board of the Quality Council of India. JCI and Joint Commission International are trademarks of their owner. These names are used only to identify the programmes. No text from the NABH or JCI standards is reproduced; chapter names and codes are used for reference only. All summaries and templates on this site are original work.</p></details>
+      <details><summary>Privacy</summary><p>This site does not ask for, collect or store personal information. Never enter or upload patient data into any template you share. Use patient identifiers only inside your own hospital systems, in line with the Digital Personal Data Protection Act, 2023.</p></details>
+    </div>
+    <p>Version 2.0, November 2026.</p>
+  </div>
+</footer>
+
+<script>
+{
+const DOCS = [["S", "START-01", "How to Use This Toolkit", "Guide", "1d36nniX0gBV-2tz-_ukWQlJKbf-KtGeJ"], ["S", "COMMON-01", "Official Sources and Certification Criteria", "Guide", "1rI3mDwcQmm3rpUYCjpZVmHN0Td2PcVzy"], ["A", "DH-A-01", "Service Availability Checklist", "Checklist", "1K3dn_p8A2QwvsupKHT1F_YDFYjmrBqnd"], ["A", "DH-A-02", "Citizen Charter", "Display template", "1H4MiuVJBMcrejM2ln0XGhErkbAWhLXRt"], ["A", "DH-A-03", "Referral In / Out Register and Linkage SOP", "SOP and register", "1m3rcR56vglwxgvgZHlj-dAC9ahDDveZG"], ["B", "DH-B-01", "Patient Rights, Privacy and Dignity", "SOP", "1XEJ0dRz86C7l172t7oGgslBfGjZapCsQ"], ["B", "DH-B-02", "Informed Consent Form (Procedure / Surgery / Anaesthesia / Transfusion)", "Form", "1ovZUCZGR1rxTXiWqizVwcfYgydDbyfoQ"], ["B", "DH-B-03", "Grievance Redressal SOP and Register", "SOP and register", "1y-6IzOmP25xe6J0ttxD4mqLKQCQztIkS"], ["B", "DH-B-04", "Free Entitlements and Financial Protection (JSSK, JSY, PM-JAY)", "SOP", "1C2pbzgmt--SWdcW8xm-5oyHZrqpQuniF"], ["C", "DH-C-01", "Human Resource Availability, Duty Roster and Job Descriptions", "Format", "1Tq-rASo2poH5UKitNL6b-KZfIj_MrBsP"], ["C", "DH-C-02", "Equipment List and Essential Drug Availability Check", "Format", "1U3zoc_InZlrdb9DIrp8UqmFfGeh_eU3q"], ["C", "DH-C-03", "Fire Safety and Disaster Management Plan", "SOP", "1PMwSc_GxfQ_GoULw_1m_tEf1c1-_HKVd"], ["D", "DH-D-01", "Equipment Maintenance and Calibration", "SOP", "1yOgwLcZFJxthA01Vj1GGrWmidPE80JWM"], ["D", "DH-D-02", "Drug Storage, Inventory and Expiry Management", "SOP", "1K3D2tDzA3gjADI3cUfo7kCuDHSNGCkPa"], ["D", "DH-D-03", "Housekeeping, Linen, Dietary and Utility Services", "SOP", "1vQZm8Cy41CwMcbTJzgKmmI4zJxH4Q3aj"], ["D", "DH-D-04", "Statutory and Regulatory Compliance Checklist", "Checklist", "1ZuZDLEZJi0S61C8V4S7PZXNGTKnv7mGY"], ["E", "DH-E-01", "Registration, Admission, Assessment, Referral and Discharge", "SOP", "1jOTaCbhdHRW7LXUaEBFR87yZ9-CkJVoD"], ["E", "DH-E-02", "Medication Safety, Rational Prescribing and High-Alert Drugs", "SOP", "1FOoWeS_f7PFhvsytXX9HExRYylVTGrKE"], ["E", "DH-E-03", "Emergency Services and Triage", "SOP", "1YVafidP5lr2hLEUiXoITFt0XoUDNY_WG"], ["E", "DH-E-04", "Blood Bank and Safe Transfusion", "SOP", "1gxiBRnIfD2YHJT3_uiMtAWHp8Gwi5cq7"], ["E", "DH-E-05", "Operation Theatre and Anaesthesia Services", "SOP", "1cqqPwPXJTPHcuJQXXh9n9fwDH5vjm2u1"], ["E", "DH-E-06", "Maternal and Newborn Care (ANC, Intranatal, PNC, Newborn, FP)", "Clinical protocol", "1c9_QOS9-NqXIoXZRG6PER8j43IeaVNJ8"], ["E", "DH-E-07", "Management of Death and Deceased Bodies", "SOP", "1p4T5y-czWe2i2R1LSqNbSwXPXayrCyYd"], ["F", "DH-F-01", "Infection Prevention and Control (IPC) Policy", "Policy", "1KP-G-wzD6I8iwm7hThHD3E8YLqi3UUcG"], ["F", "DH-F-02", "Hand Hygiene Compliance Audit", "Audit tool", "1ZULY3_4ZrQgyOWyUG5h9ngIZOH_nL3x_"], ["F", "DH-F-03", "Biomedical Waste Segregation Audit", "Audit tool", "1w916Rfooirwf_r8JMSfbalE94zGJ81cy"], ["F", "DH-F-04", "HAI Surveillance, Needle-Stick Injury and Staff Immunisation", "Register", "1k7yi9NoRFGhriMB1u1OZljxBfHoXwHNd"], ["G", "DH-G-01", "Quality Policy, Mission, Objectives and Quality Team", "Policy and office order", "1EXEB-X_DkHEyh_X-qaKsvB9MLQtEmFFH"], ["G", "DH-G-02", "Internal Assessment and Clinical Audit Calendar", "Schedule", "17eZOx13asey8WmsntfReV6oxWgeewzei"], ["G", "DH-G-03", "Patient Satisfaction Survey (OPD and IPD)", "Survey", "1001CFQURe1sMi2Pr_2VYIfUw0WOZWs1Q"], ["G", "DH-G-04", "Employee Satisfaction Survey", "Survey", "1DBAubFljWBWXhr9_Gmk5TiWW1vNCoUJL"], ["G", "DH-G-05", "Incident Reporting, Root Cause Analysis and CAPA", "Format", "1R7bLW0TeA36GgD_o7esXTXNNNyUAtfIl"], ["H", "DH-H-01", "Key Performance Indicators: Monthly Reporting", "Reporting format", "1LiyxLo2_b_c4eLFHdLuueE3IWhmEnngu"], ["Z1", "DH-Z1-01", "Hospital Quality Team: Constitution Order and Minutes Format", "Committee format", "1UHQFzHiGMQIoEyB2S0rDxWMBHY0kHv7u"], ["Z1", "DH-Z1-02", "Infection Control Committee: Constitution Order and Minutes Format", "Committee format", "1hGiOewc8KX0HyYMJTKbfqKjb_b8T_DZd"], ["Z1", "DH-Z1-03", "Patient Safety Committee: Constitution Order and Minutes Format", "Committee format", "1qAZUEpBKfrJb79h0qNhpZFnhVX2vrqkr"], ["Z1", "DH-Z1-04", "Drug and Therapeutics Committee: Constitution Order and Minutes Format", "Committee format", "1frHEpswNLB6LiO0Ch-ytP-2ebkaj4Bem"], ["Z1", "DH-Z1-05", "Maternal and Child Death Review Committee: Constitution Order and Minutes Format", "Committee format", "1jPRr4h3k_aNCJsf8SQZohJi7olLEw2ea"], ["Z1", "DH-Z1-06", "Rogi Kalyan Samiti (Hospital Management Committee): Constitution Order and Minutes Format", "Committee format", "1qa7x8fYBZuvbSNYQYKhHfeTwdoUEiPza"], ["Z1", "DH-Z1-07", "Grievance Redressal Committee: Constitution Order and Minutes Format", "Committee format", "18mlgTkazTYcmplPSDSgZcvftdEOieXtQ"], ["Z3", "DH-Z3-01", "Baseline Gap Assessment: Scoring Sheet", "Assessment tool", "1HdFKVMjMMQbNCIySr79N4OYIIe2E0zDs"], ["Z3", "DH-Z3-02", "Gap Closure Action Plan", "Tracker", "1U1QjEFuA7oNFvFK1ewhBaE82AxR2I-TH"], ["Z3", "DH-Z3-03", "Further Requirements and Road to Certification", "Guide", "1QrLUB9A0LAer9Qx4eUdjf3lvtA9TSFnE"], ["Z2", "DH-Z2-01", "Introduction to NQAS", "Training deck", "15fj6VvppjnxeoVGJZ0x-6nSddI0qztQ-"], ["Z2", "DH-Z2-02", "Infection Prevention, Hand Hygiene and BMW", "Training deck", "1Sw-5SiGNlQmYlBVHIP_FSicT4uVOobkI"], ["Z2", "DH-Z2-03", "Internal Assessment, KPIs and PDCA", "Training deck", "17OmZLUvGKQG2kdw-zQ4HWSkT7hkmGOhy"], ["LQ", "LQ-01", "LaQshya Readiness Checklist and Programme Targets", "Checklist", "1uK1MuXoEBfkeB1QjPT0yXHXhxG5Oav6v"], ["LQ", "LQ-02", "Labour Room SOP: Admission to Transfer", "SOP", "1LYd_FPd3nDGTL5KcPkKH1bzp8ZFFG_Y4"], ["LQ", "LQ-03", "Postpartum Haemorrhage (PPH): Prevention and Management", "Clinical protocol", "1PB1fasPqYLhFq0VSQ75D9dqoZ3FEpQA1"], ["LQ", "LQ-04", "Pre-eclampsia and Eclampsia: Management", "Clinical protocol", "1gyLjVcMKXRw0NIaD3r8KqA2dT2oMY2Xx"], ["LQ", "LQ-05", "Partograph and Safe Childbirth Checklist Audit", "Audit tool", "14ZeWhMYS2xKG2eG9EHeMWYJCtqNKlEqf"], ["LQ", "LQ-06", "Respectful Maternity Care", "SOP", "1nX_nrLAxuPFtC0JRO3ewIHNTPLpKt0dT"], ["LQ", "LQ-07", "Maternity Operation Theatre: SOP and Daily Checklist", "SOP", "1AhXy8TMx4eIUUjlwwCtQHqq-IJT-lPpW"], ["LQ", "LQ-08", "LaQshya Quality Circle and Certification Document List", "Order and checklist", "1cDD8PkfuHYUWkpBebJX9neKtpmY_91Ie"], ["MQ", "MQ-01", "MusQan Readiness Checklist and Certification Criteria", "Checklist", "1fCgdK6387QYiTKlTudXlAzJ8o2DVxgD7"], ["MQ", "MQ-02", "Paediatric Triage (ETAT) and Emergency Care", "Clinical protocol", "1KYiHtx6k1OV9d66nccEibz4yfVFRkKLh"], ["MQ", "MQ-03", "SNCU / NBSU Care Standards", "SOP", "1UFmZ1Kn08PicyNVmCEGJxs0FBszEKdGT"], ["MQ", "MQ-04", "Severe Acute Malnutrition (SAM) and Nutrition Rehabilitation Centre", "SOP", "1wlTiL1heP6ITjjM1lM_cAJjPMJSmWd97"], ["MQ", "MQ-05", "Child Protection and Child-Friendly Environment", "SOP", "1fdbfVrl8z24Q_Hf3z8cMswFdsuhvmnJv"], ["MQ", "MQ-06", "MusQan Indicators and Parent Satisfaction Survey", "Format", "1PY8XNuJDTAWkJvX1Aka5erNDFwFxN-Xa"]];
+const ROOT = "https://drive.google.com/drive/folders/1PSxsUx6_saU7Fti9VlcsBZJSRCHY3Dq1";
+const FOLD = {hwc:"1nIPE_0IyCicHNXoQ3New1ByAlRJljlIe",phc:"10weuLbAbEFQ3_euMTDjvP2OYVIV6lxby",uphc:"1klWUOyTQQCBcuL9uiteQvSlsHf2z-mBN",chc:"1lnuINR8jV0WAPpd_rLe4iL3PfYW4rqrX",dh:"14ee27RwA6wdc3nYmfvB7Jzf5BGYJeZtf",mat:"1kLJXOLmaKW8E2xX4W_ZqRbFjPlN4EKtM"};
+const FAC = [
+ {k:"dh",n:"District Hospital",std:"75 standards, 380 measurable elements, 21 department checklists",ready:true},
+ {k:"chc",n:"CHC / Taluka / SDH",std:"65 standards, 297 measurable elements, 12 department checklists"},
+ {k:"mat",n:"Maternity hospital",std:"District Hospital standards for maternity departments, with the LaQshya and MusQan kits",ready:true,areas:["LQ","MQ","B","E","F","G","Z1","Z3"]},
+ {k:"phc",n:"PHC (24x7)",std:"50 standards, 250 measurable elements, 6 department checklists"},
+ {k:"uphc",n:"Urban PHC",std:"35 standards, 200 measurable elements, 12 department checklists"},
+ {k:"hwc",n:"AAM Sub-centre (HWC)",std:"48 to 50 standards across 12 service packages, 1 checklist"}
+];
+const AREAS = [["A","Service Provision"],["B","Patient Rights"],["C","Inputs"],["D","Support Services"],["E","Clinical Services"],["F","Infection Control"],["G","Quality Management"],["H","Outcome"],["Z1","Committees and minutes"],["Z2","Training presentations"],["Z3","Gap assessment and roadmap"],["LQ","LaQshya: labour room and maternity OT"],["MQ","MusQan: child-friendly services"],["S","Start here"]];
+const STEPS = [
+ ["Form your Quality Team","Issue the office order, name a nodal officer, and set up a quality circle in every department.",["DH-G-01","DH-Z1-01"]],
+ ["Learn the standards","Train the team on the 8 Areas of Concern, scoring, and your facility's checklists.",["DH-Z2-01","DH-Z2-02","DH-Z2-03","COMMON-01"]],
+ ["Baseline assessment","Score every department with the official NHSRC checklists: 2 compliant, 1 partial, 0 not met.",["DH-Z3-01","DH-A-01"]],
+ ["Action plan","List every gap, give it one owner and a date, and review it in each Quality Team meeting.",["DH-Z3-02","DH-C-01","DH-C-02"]],
+ ["Policies and SOPs","Adopt and adapt the SOPs for each area so they describe what your staff really do.",["DH-B-01","DH-E-01","DH-F-01","DH-D-02"]],
+ ["Committees running","Constitute the mandatory committees and record monthly minutes and action taken.",["DH-Z1-02","DH-Z1-03","DH-Z1-04","DH-Z1-05"]],
+ ["Audits, surveys, KPIs","Collect at least 3 months of hand hygiene, BMW, prescription and record audits, satisfaction surveys and KPIs.",["DH-F-02","DH-F-03","DH-G-03","DH-H-01"]],
+ ["Internal re-assessment","Score again. Aim for 70% in every department and every Area of Concern, and close the core standards first.",["DH-G-02","DH-B-04","DH-D-04"]],
+ ["State assessment","Apply through your District Quality Assurance Unit to the SQAU. Close the gaps assessors report.",["DH-Z3-03"]],
+ ["National certification","Apply through the SQAU for external assessment by NHSRC-empanelled assessors, then sustain and improve.",["DH-Z3-03","DH-G-05"]]
+];
+const FAQ = [
+ ["What is NQAS?","The National Quality Assurance Standards are the Government of India's quality standards for public health facilities, maintained by NHSRC for the Ministry of Health and Family Welfare. Every facility is assessed on 8 Areas of Concern: Service Provision, Patient Rights, Inputs, Support Services, Clinical Services, Infection Control, Quality Management and Outcome."],
+ ["Is this toolkit official?","No. It is an independent, free resource prepared by Dhanista from publicly available NHSRC guidance. Use it to prepare, and always score yourself with the current official checklists from qps.nhsrcindia.org."],
+ ["How long does certification take?","Most facilities need 4 to 6 months from forming the Quality Team to state assessment, because assessors want at least 3 months of audits, surveys and indicators. National assessment follows state certification."],
+ ["How is a checkpoint scored?","Each checkpoint is marked 2 if compliant, 1 if partially compliant and 0 if not. Score % equals total marks × 100 divided by twice the number of checkpoints. Assessors use staff interviews, observation, record review and patient interviews."],
+ ["What are core standards?","Standards that must clear a higher bar for certification. For a District Hospital they are A2 (RMNCHA services), B5 (financial protection) and D10 (statutory compliance), each above 70%."],
+ ["Can we use these templates as they are?","Use them as a starting point. Add your facility's name, change the steps to match your practice, get them approved by the Medical Superintendent or in-charge, and train staff on them. Assessors check that practice matches the document."],
+ ["How do LaQshya and MusQan fit with NQAS?","They use the same NQAS standards and scoring. LaQshya certifies the labour room and maternity OT; MusQan certifies child-friendly services in paediatric departments. Their departments are part of your District Hospital assessment, so one effort serves all three."],
+ ["Who conducts the assessments?","Your own Quality Team does internal assessments. The State Quality Assurance Unit or Committee does the state assessment. NHSRC-empanelled external assessors do national assessment for the Central Quality Supervisory Committee."],
+ ["How long is a certificate valid?","National NQAS certification is valid for 3 years, with yearly surveillance by the state. State certification is valid for 1 year."],
+ ["Is Kayakalp the same as NQAS?","No. Kayakalp is a separate award for cleanliness, hygiene and infection control. Good Kayakalp scores help a lot with Areas D and F of NQAS."],
+,
+ ["Can I suggest an improvement?","Yes. Templates are reviewed and updated regularly. Suggestions from quality teams in the field are welcome."]
+];
+const NDOCS = [["CP", "NABH-CP-01", "Acute Chest Pain and STEMI", "1n4PHnijWsLvzMemhrK5JRO6wlsjzzfIU"], ["CP", "NABH-CP-02", "Sepsis and Septic Shock (Adults)", "1j0oeKFI9PfKhpOgAy4UxhbINmPtO-fI8"], ["CP", "NABH-CP-03", "Acute Ischaemic Stroke", "1IDIsY53Vwpllk7BMuY8KVl_Aj_N2sK89"], ["CP", "NABH-CP-04", "Elective Lower Segment Caesarean Section", "1-OGzUCEybVhMybGFO2MUj0Cv7x7Scoyc"], ["CP", "NABH-CP-05", "Laparoscopic Cholecystectomy", "1NpYqbae4d2dIT1Ya8_v-JWJ7LMAInj2E"], ["CP", "NABH-CP-06", "Community-Acquired Pneumonia (Adults)", "12T446-c7-hjBXWS09lxlHC6euhfVAdji"], ["CG", "NABH-CG-01", "Dengue Fever (Adults and Children)", "1r5vMJGe-1etcpZoEDVwluj2LbHl4Jn4t"], ["CG", "NABH-CG-02", "Surgical Antibiotic Prophylaxis", "1I0NrqOnvTwNAZHshJ2zDuFt4ltPkdSrS"], ["CG", "NABH-CG-03", "Venous Thromboembolism (VTE) Prevention", "1lf_oXusiG49cgrVJBfLMWf_s6JowRkkI"], ["CG", "NABH-CG-04", "Diabetic Ketoacidosis (Adults)", "1L98R1V8x7wLrek5qAsPR9lG3d6YvMcsm"], ["CG", "NABH-CG-05", "Snakebite Management", "1EHGbZUWzHAdSKnsy_TZGlrAuAkEu0wkx"], ["CA", "NABH-CA-00", "Clinical Audit Procedure and Annual Calendar", "18vMUyW1fHOm1S9AbjlHDvTvEmVic5sAj"], ["CA", "NABH-CA-01", "WHO Surgical Safety Checklist Compliance", "19P0pP6wY75slXWm0KjqCkEw3VKCAzriH"], ["CA", "NABH-CA-02", "Surgical Antibiotic Prophylaxis", "1xhUMWX4QOzQKSvFohqFq6n71R2Iezbwu"], ["CA", "NABH-CA-03", "Medical Record Completeness", "1kTS2OmsJe6iqy4y7TLTOj5sRNSIAQySa"], ["CA", "NABH-CA-04", "Prescription and Medication Chart", "11bDbM36YMb_-PtlJg9NAtp-v1w8kPRkt"], ["CA", "NABH-CA-05", "Blood Transfusion", "1NaJwZ8T82B_ZPiI35U2oMog9D-6Df-BF"], ["CA", "NABH-CA-06", "Sepsis Bundle", "1orZZi2WltKHb2AJPUkhgjQeDoC0HYHsj"], ["CA", "NABH-CA-07", "Pain Assessment and Reassessment", "1Vk1P3pi0j1diIVTwmTh4SAhBWA9gK0fN"]];
+const NPROG = [
+ {k:"full",n:"Full accreditation (6th edition)",who:"Hospitals of any size that want NABH's highest recognition. Required by many insurers, corporates and government schemes.",
+  what:["Covers all 10 hospital chapters in full, assessed against the current 6th edition standards","Pre-assessment, then final assessment by a team of NABH assessors","Surveillance assessments during the accreditation cycle, then renewal","Needs a running quality programme with at least three months of indicator and audit data"],time:"Typically 6 to 12 months of preparation",chapters:true,
+  elig:["Allopathic hospital, functional and with NABH standards implemented before applying","Statutory licences in place (see the ROM chapter)"],
+  feeHead:["Sanctioned beds","Application fee","Annual fee","Virtual assessment"],
+  fees:[["Up to 100","₹40,000","₹1,65,000","₹3,000"],["101 to 300","₹75,000","₹2,50,000","₹5,000"],["301 to 500","₹1,00,000","₹3,60,000","₹10,000"],["501 and above","₹1,50,000","₹4,40,000","₹15,000"]],
+  feeNote:"From NABH's published fee schedule (revised with effect from 1 January 2017, listed for the 4th and 5th editions). NABH may have revised these for the 6th edition. Application fee includes pre-assessment if opted; the first annual fee is paid after pre-assessment and before final assessment; the annual fee covers assessment and surveillance. Plus 18% GST. Assessor travel and stay are extra. All fees non-refundable.",
+  valid:"Confirm the current accreditation cycle with NABH",src:"https://portal.nabh.co/Images/PDF/RevisedFeeStructure_NABH.pdf"},
+ {k:"entry",n:"Entry Level certification",who:"Hospitals starting their quality journey that want a first, achievable milestone before full accreditation. The 2nd edition uses one standard for hospitals and small healthcare organisations.",
+  what:["Built on the same chapters as full accreditation, with fewer requirements","Objective elements are added in stages: core first, then commitment, then excellence at renewals","Online application, desktop review and on-site assessment","A planned step towards full accreditation"],time:"Typically 3 to 6 months of preparation",chapters:true,
+  elig:["Allopathic hospital functional for at least 6 months, with NABH standards in place for at least 3 months","Bed occupancy of at least 20% in the last 3 months before final assessment (25% and 30% in the year before the 1st and 2nd renewals)","Not for AYUSH, standalone dental, physiotherapy or diagnostic centres","Up to 300 beds"],
+  feeHead:["Beds","Certification fee (2 years)"],
+  fees:[["Up to 5","₹21,000"],["6 to 20","₹40,000"],["21 to 50","₹80,000"],["51 to 100","₹1,60,000"],["101 to 300","₹2,00,000"],["Focus assessment (any slab)","₹15,000"],["Re-issue of certificate","₹6,000"]],
+  feeNote:"From NABH's Entry Level (2nd edition) page, citing notification NABH/Gen/2025/3798. Plus 18% GST. NABH offered discounts on some small-hospital slabs until 30 September 2026; check whether they have been extended.",
+  valid:"2 years",src:"https://nabh.co/entry-level-hospitals/"},
+ {k:"shco",n:"Small Healthcare Organisations (SHCO)",who:"Hospitals and nursing homes with up to 50 sanctioned beds.",
+  what:["Standards scaled for small organisations with limited staff","Same chapter structure, adapted for smaller teams, combined roles and fewer committees","SHCOs can choose full SHCO accreditation, or Entry Level certification first","A practical route for nursing homes and single-speciality hospitals"],time:"Typically 4 to 8 months of preparation",chapters:true,
+  elig:["Allopathic hospital with up to 50 sanctioned beds","Applications through the NABH HOPE portal"],
+  feeHead:["Programme","Application fee","Annual fee","Virtual assessment"],
+  fees:[["SHCO accreditation (up to 50 beds)","₹25,000","₹1,10,000","₹3,000"],["Entry Level SHCO, up to 5 beds (2 years)","₹21,000","—","—"],["Entry Level SHCO, 6 to 20 beds (2 years)","₹40,000","—","—"],["Entry Level SHCO, 21 to 50 beds (2 years)","₹80,000","—","—"]],
+  feeNote:"SHCO accreditation fees are from the 2017 fee schedule; Entry Level SHCO fees from NABH's current SHCO page. Plus 18% GST. Non-refundable.",
+  valid:"Entry Level: 2 years. Accreditation: confirm with NABH",src:"https://nabh.co/?p=1593"},
+ {k:"stroke",n:"Stroke centre certification",who:"Hospitals already accredited or entry-level certified by NABH that run an organised acute stroke service.",
+  what:["A 24x7 stroke team with a defined Code Stroke activation and neurologist access (in person or by telemedicine)","In-house IV thrombolysis with time targets from door to imaging and door to needle","Advanced level adds thrombectomy, neuro-ICU beds, a neuro-interventionist and carotid Doppler","A stroke unit, rehabilitation, secondary prevention and outcome data","Standards follow the 10 NABH chapters, applied to stroke care"],time:"Typically 4 to 6 months, once the stroke service has run for 6 months",chapters:false,docs:["NABH-CP-03"],
+  elig:["NABH accredited, or Entry Level certified hospital or SHCO","Stroke service functional for at least 6 months; NABH stroke standards in place for at least 3 months","Advanced level: at least 120 stroke patients a year, 12 thrombolyses and 6 thrombectomies a year"],
+  feeHead:["Level","Certification fee","Assessment"],
+  fees:[["Primary Stroke Centre","₹11,000","1 assessor, 1 day"],["Advanced Stroke Centre","₹21,000","1 assessor, 1 day"],["NABH–WSO joint certification, government hospital","USD 300 (NABH 180 + WSO 120)","NABH–WSO assessors"],["NABH–WSO joint certification, private hospital","USD 1,000 (NABH 600 + WSO 400)","NABH–WSO assessors"]],
+  feeNote:"From NABH's Primary and Advanced Stroke Centre pages and the NABH–WSO programme page (Essential and Advanced levels, includes one year of WSO membership). Plus 18% GST on NABH fees. Apply for renewal at least 6 months before expiry.",
+  valid:"2 years",src:"https://nabh.co/programmes/primary-stroke-centres-certification-programme/"}
+];
+const NALL = [
+ ["Accreditation","Hospitals","By beds: application ₹40,000 to ₹1,50,000; annual ₹1,65,000 to ₹4,40,000"],
+ ["Accreditation","Small Healthcare Organisations (up to 50 beds)","Application ₹25,000; annual ₹1,10,000"],
+ ["Accreditation","Eye Care Organisations","By surgeries a year: application ₹10,000 to ₹40,000; annual ₹50,000 to ₹1,85,000"],
+ ["Accreditation","Blood Banks / Blood Centres","By units a year: application ₹10,000 to ₹40,000; annual ₹50,000 to ₹1,00,000"],
+ ["Accreditation","Medical Imaging Services","By modalities: application ₹10,000 to ₹20,000; annual ₹30,000 to ₹60,000"],
+ ["Accreditation","Dental facilities and clinics","By chairs: application from ₹5,000; annual from ₹15,000"],
+ ["Accreditation","Allopathic Clinics","Application ₹5,000 to ₹10,000; annual ₹15,000 to ₹20,000"],
+ ["Accreditation","Primary Health Centre","Application ₹20,000; annual ₹30,000"],
+ ["Accreditation","AYUSH Hospitals (Ayurveda, Homeopathy, Unani, Siddha)","By beds: application ₹20,000 to ₹60,000; annual ₹60,000 to ₹1,60,000"],
+ ["Accreditation","Yoga and Naturopathy Hospitals","Application ₹15,000 to ₹25,000; annual ₹30,000 to ₹60,000"],
+ ["Accreditation","Panchakarma Clinics","Application ₹5,000 to ₹10,000; annual ₹15,000 to ₹20,000"],
+ ["Accreditation","Ethics Committees (clinical trials)","Application ₹5,000 to ₹20,000; annual ₹30,000"],
+ ["Certification","Entry Level: hospitals and SHCOs (2nd edition)","₹21,000 to ₹2,00,000 for 2 years, by beds"],
+ ["Certification","Entry Level: AYUSH hospitals and centres","₹11,000 to ₹52,000 for 2 years"],
+ ["Certification","Nursing Excellence","By beds: ₹25,000 to ₹65,000 a year"],
+ ["Certification","Medical Laboratory","By patients a day: ₹12,500 to ₹80,000 for 2 years"],
+ ["Certification","Emergency Department","Application ₹2,000; annual ₹25,000 to ₹50,000"],
+ ["Certification","Stroke Centres (Primary, Advanced, NABH–WSO)","₹11,000 to ₹21,000; joint NABH–WSO USD 300 to 1,000"],
+ ["Empanelment","Medical Value Travel Facilitators","Application ₹5,000; annual ₹20,000"],
+ ["Empanelment","CGHS and ECHS (through QCI)","₹25,000 to ₹35,000, by size"]
+];
+const KPI = {
+ nqas:{t:"Key performance indicators for NQAS (Area of Concern H)",n:"NHSRC asks facilities to report outcome indicators every month under four headings: productivity, efficiency, clinical care and service quality. Use the official KPI list for your facility type and the DH-H-01 reporting format in the District Hospital kit.",rows:[
+  ["Productivity","Bed occupancy rate","Inpatient days ÷ (beds × days in month) × 100","Monthly"],["Productivity","OPD and IPD per doctor","Patients seen ÷ doctors in post","Monthly"],["Productivity","Major surgeries per surgeon","Major surgeries ÷ surgeons","Monthly"],
+  ["Efficiency","Average length of stay","Inpatient days ÷ discharges","Monthly"],["Efficiency","Referral-out rate","Patients referred out ÷ admissions × 100","Monthly"],["Efficiency","Essential drug stock-out rate","Drugs out of stock ÷ essential drug list × 100","Monthly"],["Efficiency","Lab turnaround time","Average time from sample to report","Monthly"],
+  ["Clinical care","Caesarean section rate","C-sections ÷ total deliveries × 100","Monthly"],["Clinical care","Surgical site infection rate","SSIs ÷ surgeries × 100","Monthly"],["Clinical care","Maternal and SNCU deaths","Number, with death reviews done","Monthly"],["Clinical care","Partograph and Safe Childbirth Checklist use","Deliveries with both ÷ deliveries × 100","Monthly"],
+  ["Service quality","LAMA rate","Patients leaving against advice ÷ admissions × 100","Monthly"],["Service quality","Patient satisfaction score","OPD and IPD survey average (target 70% or Likert 3.5)","Monthly"],["Service quality","Grievances resolved in time","Resolved within timeline ÷ received × 100","Monthly"]]},
+ nabh:{t:"Key performance indicators for NABH",n:"NABH publishes a list of quality indicators that every accredited hospital must collect, analyse and act on (PSQ chapter). Use the list in the current 6th edition standards; the indicators below are the ones most hospitals track and map to it.",rows:[
+  ["Assessment","Time for initial assessment of inpatients","Total time ÷ patients assessed","Monthly"],["Assessment","Lab and imaging re-dos and reporting errors","Re-dos or errors ÷ tests × 100","Monthly"],["Assessment","OPD waiting time","Average time from registration to consultation","Monthly"],
+  ["Care","Return to ICU within 48 hours","Returns ÷ ICU discharges × 100","Monthly"],["Care","Re-intubation within 48 hours","Re-intubations ÷ extubations × 100","Monthly"],["Care","Unplanned return to OT","Returns ÷ surgeries × 100","Monthly"],["Care","Mortality rate","Deaths ÷ discharges × 100 (separately for ICU)","Monthly"],["Care","Transfusion reaction rate","Reactions ÷ units transfused × 100","Monthly"],
+  ["Medication","Medication errors","Errors ÷ patient days × 1,000","Monthly"],["Medication","Adverse drug reactions","ADRs reported ÷ inpatients × 100","Monthly"],
+  ["Infection","CAUTI, CLABSI and VAP rates","Infections ÷ device days × 1,000","Monthly"],["Infection","Surgical site infection rate","SSIs ÷ surgeries × 100","Monthly"],["Infection","Hand hygiene compliance","Compliant opportunities ÷ observed × 100","Monthly"],["Infection","Needle-stick injuries","Injuries ÷ staff × 100","Monthly"],
+  ["Safety","Patient falls and pressure ulcers","Events ÷ patient days × 1,000","Monthly"],["Safety","Surgical safety checklist compliance","Compliant cases ÷ surgeries × 100","Monthly"],
+  ["Experience","Discharge time","Average time from discharge order to leaving","Monthly"],["Experience","Patient satisfaction and complaints resolved","Survey score; complaints closed in time × 100","Monthly"],["People","Staff attrition and training hours","Leavers ÷ average staff × 100; hours per staff","Quarterly"]]},
+ jci:{t:"Key performance indicators for JCI",n:"JCI does not give one fixed list. Leaders choose hospital-wide priority measures, validate the data, compare it with external benchmarks and act on it (QPS chapter). These measures cover what surveyors almost always ask about.",rows:[
+  ["IPSG 1","Two-identifier compliance","Observed correct checks ÷ observations × 100","Monthly"],["IPSG 2","Critical results reported within the set time","On-time reports ÷ critical results × 100","Monthly"],["IPSG 3","High-alert medication errors","Errors ÷ doses of high-alert drugs × 1,000","Monthly"],["IPSG 4","Time-out and site-marking compliance","Compliant cases ÷ procedures × 100","Monthly"],["IPSG 5","Hand hygiene compliance","Compliant opportunities ÷ observed × 100","Monthly"],["IPSG 6","Falls with injury","Falls with injury ÷ patient days × 1,000","Monthly"],
+  ["Infection","CLABSI, CAUTI, VAP and SSI","Per 1,000 device days, or per 100 surgeries","Monthly"],["Clinical","Sepsis bundle compliance","Bundle completed ÷ sepsis cases × 100","Monthly"],["Clinical","AMI door-to-balloon and stroke door-to-needle","Cases within target ÷ cases × 100","Monthly"],["Clinical","Unplanned readmission within 30 days","Readmissions ÷ discharges × 100","Monthly"],["Clinical","Risk-adjusted mortality","Observed ÷ expected deaths","Quarterly"],
+  ["Medication","Medication errors and near misses","Reported events ÷ patient days × 1,000","Monthly"],["Safety","Sentinel events and RCAs completed in time","Number; RCAs within 45 days × 100","Monthly"],["Experience","Patient experience score","Survey score against benchmark","Quarterly"],["People","Staff with current credentials and competency checks","Compliant files ÷ staff × 100","Quarterly"]]}
+};
+const IPSG = [
+ ["IPSG 1","Identify patients correctly",["Two identifiers used, never the room or bed number","Identity checked before medicines, blood, samples and procedures","Process covers unconscious, newborn and same-name patients"]],
+ ["IPSG 2","Improve effective communication",["Read-back of verbal and telephone orders","Critical results reported to the responsible clinician within a set time","Structured handover between staff and shifts"]],
+ ["IPSG 3","Improve the safety of high-alert medications",["High-alert and look-alike sound-alike lists in use","Concentrated electrolytes kept out of patient areas unless justified","Independent double-check before giving high-alert drugs"]],
+ ["IPSG 4","Ensure safe surgery",["Site marked by the person doing the procedure","Pre-procedure verification checklist used","Time-out with the whole team just before starting, documented"]],
+ ["IPSG 5","Reduce the risk of healthcare-associated infections",["Evidence-based hand hygiene guideline adopted","Hand hygiene compliance measured and fed back","Bundles for devices and procedures in use"]],
+ ["IPSG 6","Reduce the risk of patient harm from falls",["Fall risk screened on admission and when the condition changes","Prevention measures matched to risk","Outcomes monitored and acted on"]]
+];
+const FAQ_NABH = [
+ ["What is NABH accreditation?","NABH, the National Accreditation Board for Hospitals and Healthcare Providers, is India's national accreditation for hospitals, set up under the Quality Council of India. It is used by private and public hospitals and is needed for many insurance and government scheme empanelments."],
+ ["Which NABH programme should we choose?","Smaller or newer hospitals often start with Entry Level or the Small Healthcare Organisations programme, then move to full accreditation. Larger hospitals usually go straight to full accreditation under the 6th edition. Hospitals with an organised stroke service can add Stroke centre certification."],
+ ["Which edition of the NABH hospital standards applies?","New full accreditation applications are assessed against the 6th edition of the NABH hospital standards. Check nabh.co for the current edition, its effective date and transition rules."],
+ ["How long does NABH preparation take?","Most hospitals need 6 to 12 months from the gap study to the final assessment, because assessors want to see documents in daily use and at least three months of data and audits."],
+ ["What are clinical pathways, guidelines and audits?","A clinical pathway is a day-by-day care plan for one condition. A clinical guideline is the agreed way to diagnose and treat a condition. A clinical audit checks whether care followed the guideline and leads to improvement. NABH expects all three to be in use."],
+ ["How much does NABH cost?","Choose a programme above to see NABH's own published fees, which depend on the programme and bed size, plus 18% GST and assessor travel. Consultancy, training and the cost of fixing gaps are separate."],
+ ["Can we use these samples as they are?","No. They are starting points. Your clinicians must review them, adapt them to current national guidelines and your hospital's practice, and approve them before use."],
+ ["Are these the NABH standards?","No. The NABH standards book is sold by NABH and is not reproduced here. Everything on this page is original work mapped to the chapter names."],
+ ["Can I suggest an improvement?","Yes. Suggestions from quality teams are welcome."]
+];
+const FAQ_JCI = [
+ ["What is JCI accreditation?","Joint Commission International accredits hospitals worldwide against international standards. Indian hospitals choose it mainly when they serve international patients or want a global benchmark."],
+ ["How long does JCI preparation take?","Usually 18 to 24 months, including a track record of compliance before the initial survey."],
+ ["What should we fix first?","The International Patient Safety Goals: patient identification, communication, high-alert medicines, safe surgery, hand hygiene and falls."],
+ ["How long is JCI accreditation valid?","Three years, followed by a triennial survey."],
+ ["Are these the JCI standards?","No. The JCI standards manual is sold by JCI and is not reproduced here. Everything on this page is original work mapped to the chapter names."],
+ ["Can I suggest an improvement?","Yes. Suggestions from quality teams are welcome."]
+];
+const NABH = [
+ ["AAC","Access, Assessment and Continuity of Care",["Scope of services and registration-to-discharge SOP","Initial and re-assessment formats with time frames","Transfer, referral and discharge summary formats","Laboratory and imaging quality and safety programme"]],
+ ["COP","Care of Patients",["Uniform care policy and clinical protocols","Emergency, code blue and high-risk patient SOPs","Surgical safety, anaesthesia and sedation records","Pain, nutrition and end-of-life care plans"]],
+ ["MOM","Management of Medication",["Hospital formulary and procurement SOP","High-alert, look-alike sound-alike drug list","Prescription, dispensing and administration audit","Adverse drug event reporting form"]],
+ ["PRE","Patient Rights and Education",["Patient rights and responsibilities display","General and procedure consent forms","Complaint and grievance register","Patient and family education record"]],
+ ["IPC","Infection Prevention and Control",["Infection control manual and committee minutes","Hand hygiene and bundle compliance audits","HAI surveillance and antibiogram","Biomedical waste and sterilisation (CSSD) SOPs"]],
+ ["PSQ","Patient Safety and Quality Improvement",["Quality and patient safety plan","Indicator list with monthly data","Incident reporting, RCA and CAPA formats","Clinical and managerial audit calendar"]],
+ ["ROM","Responsibilities of Management",["Vision, mission and organogram","Governance and ethics policies","Statutory licence tracker","Annual operating plan and budget review"]],
+ ["FMS","Facility Management and Safety",["Facility safety and fire plan with mock drills","Medical equipment inventory, AMC and calibration","Hazardous materials and utilities SOPs","Disaster management plan"]],
+ ["HRM","Human Resource Management",["Recruitment, credentialing and privileging SOP","Job descriptions and staff personal files","Induction and annual training calendar","Staff health and occupational safety programme"]],
+ ["IMS","Information Management System",["Medical records policy and retention schedule","Record completeness audit","Abbreviation and symbol list","Data security and downtime procedure"]]
+];
+const JCI = [
+ ["IPSG","International Patient Safety Goals",["Two-identifier patient identification policy","Verbal order and critical result read-back SOP","High-alert medication and concentrated electrolyte list","Surgical site marking, time-out and checklist","Hand hygiene programme","Fall risk screening and prevention"]],
+ ["ACC","Access to Care and Continuity of Care",["Screening and admission criteria","Care handover and transfer forms","Discharge planning and follow-up instructions"]],
+ ["PCC","Patient-Centered Care",["Patient and family rights policy","Informed consent process and forms","Complaint resolution process"]],
+ ["AOP","Assessment of Patients",["Initial medical and nursing assessment forms","Laboratory and radiology quality control","Reassessment intervals by care setting"]],
+ ["COP","Care of Patients",["Clinical practice guidelines and pathways","Resuscitation and high-risk services SOPs","Nutrition, pain and end-of-life care"]],
+ ["ASC","Anesthesia and Surgical Care",["Pre-anaesthesia and sedation assessment","Intra-operative monitoring record","Post-anaesthesia recovery and discharge criteria"]],
+ ["MMU","Medication Management and Use",["Formulary and storage SOP","Ordering, dispensing and administration process","Medication error and near-miss monitoring"]],
+ ["QPS","Quality Improvement and Patient Safety",["Hospital-wide quality programme","Measure selection and data validation","Sentinel event, RCA and risk register (FMEA)"]],
+ ["PCI","Prevention and Control of Infections",["Risk-based infection control programme","Device and procedure bundle audits","Outbreak and construction risk assessment"]],
+ ["GLD","Governance, Leadership, and Direction",["Governance structure and leader accountabilities","Safety culture and ethics framework","Contract and department leader oversight"]],
+ ["FMS","Facility Management and Safety",["Facility risk assessment and inspection rounds","Fire, utilities and medical equipment programmes","Emergency management plan and drills"]],
+ ["SQE","Staff Qualifications and Education",["Staffing plan and job descriptions","Credential verification and clinical privileges","Ongoing professional practice evaluation"]],
+ ["MOI","Management of Information",["Information management plan and confidentiality","Medical record content and review","Downtime and data integrity procedures"]]
+];
+const PATH = {
+ nabh: {labels:["Leadership","Gap study","Documents","Committees","Training","Data and audits","Self-assess","Apply","Assessments","Accredited"],
+  steps:[
+   ["Leadership commitment","Management names a quality coordinator, approves a budget and timeline, and chooses the right programme: Entry Level, Small Healthcare Organisations, full accreditation (6th edition) or a speciality certification such as stroke.",["ROM","PSQ"]],
+   ["Gap study","Walk every department against the 10 chapters and score each objective element as met, partly met or not met. Flag the core elements first.",["PSQ","ROM"]],
+   ["Write the documents","Prepare the manuals, SOPs, forms and registers each chapter expects, in the hospital's own words, and get them approved and issued.",["AAC","COP","MOM","IMS"]],
+   ["Committees","Constitute and run the quality, infection control, pharmacy and therapeutics, safety, ethics and other committees with minutes and action taken.",["PSQ","IPC","MOM","FMS"]],
+   ["Train every staff member","Induction and chapter-wise training with attendance records, plus drills for fire, code blue and spills.",["HRM","FMS"]],
+   ["Implement and collect data","Practice what the documents say. Collect indicators and audits for at least three months.",["PSQ","IPC","IMS"]],
+   ["Internal assessment","Do a full mock assessment with an internal or external team and close every gap it finds.",["PSQ"]],
+   ["Apply to NABH","Register on the NABH portal, submit the application, self-assessment and documents, and pay the fees.",["ROM"]],
+   ["Pre- and final assessment","NABH assessors review documents and visit the hospital. Submit corrective actions for any non-conformities within the time given.",["PSQ","ROM"]],
+   ["Accreditation and surveillance","After the accreditation committee's decision, keep data and audits running for surveillance visits and renewal.",["PSQ"]]
+  ]},
+ jci: {labels:["Decide","Gap analysis","IPSG first","Policies","Training","Track record","Mock survey","Apply","Survey","Accredited"],
+  steps:[
+   ["Decide and resource","Leaders confirm the business case, appoint an accreditation lead and a steering group, and set a realistic timeline (often 18 to 24 months).",["GLD"]],
+   ["Baseline gap analysis","Compare current practice with every chapter's measurable elements, using tracer walks rather than document checks alone.",["GLD","QPS"]],
+   ["Fix patient safety goals first","The six International Patient Safety Goals carry the most weight. Make them visible practice in every unit.",["IPSG"]],
+   ["Policies and plans","Write the hospital-wide policies, programmes and plans the standards call for, then align department procedures with them.",["ACC","PCC","AOP","MMU","FMS","MOI"]],
+   ["Educate and credential","Train all staff, verify licences at the source and grant clinical privileges by evidence.",["SQE"]],
+   ["Build a track record","Measure and act on priority indicators so you can show sustained compliance before the initial survey.",["QPS","PCI"]],
+   ["Mock surveys","Run patient and system tracers like a real survey team and close the findings.",["QPS","GLD"]],
+   ["Apply to JCI","Submit the online application, agree survey dates and prepare logistics, document lists and leadership presentations.",["GLD"]],
+   ["The survey","Surveyors trace patients, interview leaders and staff, and review records. Submit evidence of compliance for findings by the deadline in the report.",["IPSG","QPS"]],
+   ["Accredited, and staying ready","Accreditation runs for three years. Keep data, tracers and education going so the triennial survey is routine.",["QPS"]]
+  ]}
+};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const byCode = Object.fromEntries(DOCS.map(d => [d[1], d]));
+const url = id => "https://drive.google.com/file/d/" + encodeURIComponent(id) + "/view";
+const furl = id => "https://drive.google.com/drive/folders/" + encodeURIComponent(id);
+let mod = "nqas", fac = "dh", prog = "full";
+
+const facEl = document.getElementById("fac");
+const progEl = document.getElementById("prog");
+progEl.innerHTML = NPROG.map(p => `<button data-p="${p.k}" aria-pressed="${p.k===prog}">${esc(p.n)}</button>`).join("");
+progEl.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; prog = b.dataset.p; progEl.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); renderKit(); });
+facEl.innerHTML = FAC.map(f => `<button id="f-${f.k}" data-f="${f.k}" aria-pressed="${f.k===fac}">${esc(f.n)}</button>`).join("");
+
+const stepList = document.getElementById("stepList");
+function renderSteps(){
+  if (mod === "nqas") { stepList.innerHTML = STEPS.map((s,i) => `<div class="step"><div class="n">${i+1}</div><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p><div class="chips">${s[2].map(c => byCode[c] ? `<a class="chip" href="${url(byCode[c][4])}" target="_blank" rel="noopener">${esc(byCode[c][2].split(":")[0])}</a>` : "").join("")}</div></div>`).join(""); return; }
+  const P = PATH[mod];
+  stepList.innerHTML = P.steps.map((s,i) => `<div class="step"><div class="n">${i+1}</div><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p><div class="chips">${s[2].map(c => `<a class="chip" href="#ch-${mod}-${c}">${esc(c)}</a>`).join("")}</div></div>`).join("");
+}
+
+const renderKpi = () => { const K = KPI[mod]; document.getElementById("kpiTitle").textContent = K.t; document.getElementById("kpiSub").textContent = K.n; document.getElementById("kpiBody").innerHTML = K.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join(""); };
+const renderFaq = () => document.getElementById("faqList").innerHTML = ({nqas:FAQ,nabh:FAQ_NABH,jci:FAQ_JCI}[mod]).map(q => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join("");
+
+function renderKit(){
+  const f = FAC.find(x => x.k === fac);
+  const kit = document.getElementById("kit");
+  document.getElementById("kitTitle").textContent = f.n + " kit";
+  document.getElementById("kitSub").textContent = f.std + ".";
+  if (mod === "jci" || mod === "nabh") {
+    const list = mod === "nabh" ? NABH : JCI;
+    const P = mod === "nabh" ? NPROG.find(x => x.k === prog) : null;
+    const site = mod === "nabh" ? "nabh.co" : "jointcommissioninternational.org";
+    document.getElementById("kitTitle").textContent = mod === "nabh" ? P.n : "JCI hospital chapters (8th edition)";
+    document.getElementById("kitSub").textContent = mod === "nabh" ? P.who : "What each chapter expects you to have in place. Word templates for each item are being written and will link here.";
+    let html = "";
+    if (P) html += `<div class="prog pcard"><div><h3>What this programme involves</h3><ul>${P.what.map(w => `<li>${esc(w)}</li>`).join("")}</ul><h3 class="mt">Who can apply</h3><ul>${P.elig.map(w => `<li>${esc(w)}</li>`).join("")}</ul></div><div class="ptime"><b>${esc(P.time)}</b><span>Validity: ${esc(P.valid)}</span><span>Confirm current requirements, fees and eligibility with NABH before you apply.</span></div></div>
+      <h3 class="sh">NABH fees</h3><div class="tblw"><table><thead><tr>${P.feeHead.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${P.fees.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p class="note">${esc(P.feeNote)} Source: <a href="${P.src}" target="_blank" rel="noopener">${esc(P.src.replace("https://",""))}</a>, read on 28 November 2026.</p>`;
+    if (P && P.docs) html += `<h3 class="sh">Key documents</h3><div class="kit"><div class="area"><h3><b>CP</b>Clinical pathway</h3>${NDOCS.filter(d => P.docs.includes(d[1])).map(d => `<a class="doc" href="${url(d[3])}" target="_blank" rel="noopener"><span>${esc(d[2])}</span><small>Word</small></a>`).join("")}</div><div class="area"><h3><b>CA</b>Supporting audits</h3>${NDOCS.filter(d => ["NABH-CA-00","NABH-CA-03","NABH-CA-04"].includes(d[1])).map(d => `<a class="doc" href="${url(d[3])}" target="_blank" rel="noopener"><span>${esc(d[2])}</span><small>Word</small></a>`).join("")}</div></div>`;
+    if (mod === "nabh" && P.chapters) {
+      const grp = [["CP","Sample clinical pathways"],["CG","Sample clinical guidelines"],["CA","Sample clinical audits"]];
+      html += `<h3 class="sh">Clinical pathways, guidelines and audits (Word)</h3><div class="kit">${grp.map(g => `<div class="area"><h3><b>${g[0]}</b>${esc(g[1])}</h3>${NDOCS.filter(d => d[0] === g[0]).map(d => `<a class="doc" href="${url(d[3])}" target="_blank" rel="noopener"><span>${esc(d[2])}</span><small>Word</small></a>`).join("")}</div>`).join("")}</div><p class="note">Samples only: your clinicians must review and adapt each one to current national guidelines and approve it before use.</p><h3 class="sh">What each chapter expects</h3>`;
+    }
+    if (mod === "jci" || P.chapters) html += `<div class="kit">${list.map(c => `<div class="area" id="ch-${mod}-${esc(c[0])}"><h3><b>${esc(c[0])}</b>${esc(c[1])}</h3>${c[2].map(d => `<div class="doc"><span>${esc(d)}</span><small>Template coming</small></div>`).join("")}</div>`).join("")}</div>`;
+    if (mod === "nabh") html += `<h3 class="sh">Every NABH programme at a glance</h3><div class="tblw"><table><thead><tr><th>Type</th><th>Programme</th><th>NABH fee range (plus 18% GST)</th></tr></thead><tbody>${NALL.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("")}</tbody></table></div><p class="note">Summarised from NABH's published fee schedule and programme pages, read on 28 November 2026. Some schedules date from 2017 and may have been revised. Always confirm on nabh.co before applying.</p>`;
+    if (mod === "jci") html += `<h3 class="sh">Quick self-check: International Patient Safety Goals</h3><p class="note">Score each line Met, Partly met or Not met with evidence from tracers and records. This is an original summary for a first look, not the JCI measurable elements.</p><div class="kit">${IPSG.map(g => `<div class="area"><h3><b>${esc(g[0])}</b>${esc(g[1])}</h3>${g[2].map(c => `<div class="doc"><span>${esc(c)}</span><small>Met / Partly / Not met</small></div>`).join("")}</div>`).join("")}</div>`;
+    html += `<p class="note">This is an original summary, not the standard itself. Buy and follow the official standards from ${esc(site)}.</p>`;
+    kit.innerHTML = html;
+    return;
+  }
+  if (!f.ready) {
+    kit.innerHTML = `<div class="soon"><h3>This kit is being prepared</h3><p>It will follow the same layout as the District Hospital kit: Areas A to H, committees, training and gap assessment. Until then, the District Hospital templates can be adapted, and the <a href="${furl(FOLD[f.k])}" target="_blank" rel="noopener">${esc(f.n)} folder</a> will fill as files are added.</p></div>`;
+    return;
+  }
+  kit.innerHTML = `<div class="kit">${AREAS.filter(a => !f.areas || f.areas.includes(a[0])).sort((x,y) => f.areas ? f.areas.indexOf(x[0]) - f.areas.indexOf(y[0]) : 0).map(a => {
+    const ds = DOCS.filter(d => d[0] === a[0]);
+    if (!ds.length) return "";
+    return `<div class="area"><h3><b>${esc(a[0])}</b>${esc(a[1])}</h3>${ds.map(d => `<a class="doc" href="${url(d[4])}" target="_blank" rel="noopener"><span>${esc(d[2])}</span><small>${esc(d[3])}</small></a>`).join("")}</div>`;
+  }).join("")}</div><p class="note"><a href="${furl(FOLD.dh)}" target="_blank" rel="noopener">Open the District Hospital folder</a> · <a href="${furl('16ID2QYlpfviUJFTBE6OyjWfkJHC4iLwn')}" target="_blank" rel="noopener">LaQshya folder</a> · <a href="${furl('1nrHv9SJs7aN6OKkCLq1NhBqE-kBFD9XS')}" target="_blank" rel="noopener">MusQan folder</a> · <a href="${ROOT}" target="_blank" rel="noopener">Open the full toolkit</a></p>`;
+}
+
+const svg = document.getElementById("rsvg");
+let cur = 0;
+function drawRoute(){
+  const W = svg.clientWidth, H = svg.clientHeight;
+  if (!W || !H) return;
+  const narrow = W < 600, n = 10, pad = narrow ? 40 : 60;
+  const pts = [];
+  for (let i = 0; i < n; i++) {
+    if (narrow) { const row = i < 5 ? 0 : 1, col = row ? 4 - (i - 5) : i; pts.push([pad + col * (W - 2*pad) / 4, row ? H*0.72 : H*0.30]); }
+    else pts.push([pad + i * (W - 2*pad - 70) / (n-1), H*0.52 + Math.sin(i*0.9) * H*0.14]);
+  }
+  let d = `M${pts[0][0]},${pts[0][1]}`;
+  for (let i = 1; i < n; i++) { const [x0,y0] = pts[i-1], [x1,y1] = pts[i]; const mx = (x0+x1)/2; d += narrow && i===5 ? ` C${x0+34},${y0} ${x1+34},${y1} ${x1},${y1}` : ` C${mx},${y0} ${mx},${y1} ${x1},${y1}`; }
+  const labels = mod !== "nqas" ? PATH[mod].labels : ["Quality Team","Training","Baseline","Action plan","SOPs","Committees","Audits & KPIs","Re-assess","State","National"];
+  const last = pts[n-1];
+  const seal = [last[0] + 50, last[1]];
+  let g = `<path d="${d}" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="16" stroke-linecap="round"/>`;
+  g += `<path d="${d}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>`;
+  pts.forEach((p,i) => {
+    const on = i <= cur;
+    g += `<g class="st" data-i="${i}" style="cursor:pointer"><circle cx="${p[0]}" cy="${p[1]}" r="${narrow?15:18}" fill="${on ? '#f2841b' : '#0b5563'}" stroke="#fff" stroke-width="2.5"/><text x="${p[0]}" y="${p[1]+5}" text-anchor="middle" font-size="15" font-weight="800" fill="${on ? '#1b1104' : '#fff'}">${i+1}</text>`;
+    const ly = narrow ? (i < 5 ? p[1] - 26 : p[1] + 36) : (i % 2 ? p[1] + 42 : p[1] - 30);
+    g += `<text x="${p[0]}" y="${ly}" text-anchor="middle" font-size="${narrow?13:15}" fill="#e7f4f5" style="paint-order:stroke;stroke:#0b5563;stroke-width:4px">${esc(labels[i])}</text></g>`;
+  });
+  if (!narrow) {
+    g += `<path d="M${last[0]+18},${last[1]} L${seal[0]-26},${seal[1]}" stroke="#fff" stroke-width="3" stroke-dasharray="2 9"/><g transform="translate(${seal[0]},${seal[1]})"><circle r="26" fill="#f2841b"/><circle r="20" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 3"/><path d="M-8 0l5 6 11-12" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+  }
+  svg.innerHTML = g;
+  svg.setAttribute("aria-label", "Route of ten steps to " + (mod === "nqas" ? "national NQAS certification" : mod.toUpperCase() + " accreditation"));
+}
+const ro = new ResizeObserver(drawRoute); ro.observe(svg);
+svg.addEventListener("click", e => { const st = e.target.closest(".st"); if (!st) return; cur = +st.dataset.i; drawRoute(); const el = stepList.children[cur]; if (el) el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"center"}); });
+
+function setMod(m){
+  mod = m;
+  document.querySelectorAll(".mods button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.m === m)));
+  const T = {nqas:["From step 1 to NQAS certification","Free, ready-to-adapt Word templates for every Area of Concern, with LaQshya and MusQan built in. Pick your facility to see your kit."],
+             nabh:["Your route to NABH accreditation","Choose your NABH programme: full accreditation under the 6th edition, Entry Level, Small Healthcare Organisations or Stroke centre certification. Then follow ten practical steps from leadership commitment to accreditation."],
+             jci:["Your route to JCI accreditation","Ten steps from the decision to apply to the triennial survey, starting with the International Patient Safety Goals, and what each chapter expects."]};
+  document.getElementById("ttl").textContent = T[m][0];
+  document.getElementById("lead").textContent = T[m][1];
+  facEl.hidden = m !== "nqas";
+  progEl.hidden = m !== "nabh";
+  document.querySelector("header.top").classList.toggle("nr", m !== "nqas");
+  document.getElementById("criteria").hidden = m !== "nqas";
+  document.getElementById("wordNote").hidden = m !== "nqas";
+  document.querySelector("header.top").classList.remove("nr");
+  document.getElementById("stepsSub").textContent = {nqas:"Most facilities that follow these steps are ready for state assessment in 4 to 6 months. Each step links to the templates you need.", nabh:"Many hospitals reach their NABH final assessment in 6 to 12 months. Each step links to the chapters it serves.", jci:"JCI preparation usually takes 18 to 24 months. Each step links to the chapters it serves."}[m];
+  document.getElementById("steps").textContent = m === "nqas" ? "Ten steps, and the documents for each" : "Ten steps, and the chapters each one serves";
+  document.getElementById("foot").textContent = {nqas:"Independent resource based on publicly available NHSRC guidance. Not an official NHSRC or MoHFW publication. Always verify against the current official documents at qps.nhsrcindia.org.", nabh:"Independent resource. Not an official NABH or QCI publication. NABH standards are copyrighted by NABH; this page offers only original summaries and templates mapped to chapter names. Always follow the current official standards from nabh.co.", jci:"Independent resource. Not an official Joint Commission International publication. JCI standards are copyrighted by JCI; this page offers only original summaries mapped to chapter names. Always follow the current official standards from JCI."}[m];
+  cur = 0; renderSteps(); renderKit(); renderKpi(); renderFaq(); drawRoute();
+}
+document.querySelectorAll(".mods button").forEach(b => b.addEventListener("click", () => { location.hash = b.dataset.m; setMod(b.dataset.m); }));
+facEl.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; fac = b.dataset.f; facEl.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); renderKit(); });
+["contextmenu","copy","cut","dragstart","selectstart"].forEach(t => document.addEventListener(t, e => e.preventDefault()));
+document.addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && ["c","s","p","u","a"].includes(e.key.toLowerCase())) e.preventDefault(); });
+const fromHash = () => { const h = location.hash.slice(1); setMod(["nqas","nabh","jci"].includes(h) ? h : "nqas"); };
+addEventListener("hashchange", fromHash);
+fromHash();
+}
+</script>
+<script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))}</script>
+</body>
+</html>

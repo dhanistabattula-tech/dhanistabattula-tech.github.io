@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#17497f">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DAK Healthcare">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" href="/icons/logo.svg" type="image/svg+xml">
+<title>Hospital Planner and Licences</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE a consultant's working toolkit: exact, calm, no sales talk
+   IDEA an architect's project file: a live feasibility sheet, a height section drawing and a licence register
+   PICTURE the live 5-year revenue chart beside its inputs; a building section with height bands further down
+   COLOUR DAK navy #17497f dominant, DAK orange #e89a1c accent, white ground; red/amber/green only for licence status
+   TYPE Montserrat 800 headings + Open Sans text
+   LAYOUT sticky section bar; each tool is inputs then a large live result; tables stack on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1524);--ink:light-dark(#13262b,#e8f0f1);--mute:light-dark(#4b6268,#a9bec2);--navy:#17497f;--soft:light-dark(#eef3fa,#12223a);--or:#e89a1c;--or2:light-dark(#a5620a,#f2b552);--line:light-dark(#d3deeb,#26405f);--card:light-dark(#ffffff,#0f1d30);--red:light-dark(#b3261e,#ff8a80);--amb:light-dark(#8a5a00,#ffcc66);--grn:light-dark(#1e6b3a,#7fd69b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Open Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;line-height:1.1;letter-spacing:-.01em;margin:0 0 .45em;text-wrap:balance}
+h1{font-size:clamp(30px,4.4vw,48px)}h2{font-size:clamp(24px,3.2vw,34px)}h3{font-size:18px}
+p{margin:0 0 .9em}a{color:inherit}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px);border-top:1px solid var(--line)}
+.in{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);max-width:68ch}
+.top{background:var(--navy);color:#fff;padding:14px max(5vw,16px) 0}
+.top .in{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.brand{font-family:Montserrat;font-weight:800;font-size:17px;text-decoration:none;color:#fff}
+.brand small{display:block;font-weight:600;font-size:12px;color:#ffc46b}
+.hero{background:var(--navy);color:#fff;padding:18px max(5vw,16px) 28px}
+.hero .lead{color:#d6e3f3}
+.asof{display:inline-block;background:#ffffff1f;border:1px solid #ffffff40;border-radius:6px;padding:4px 10px;font-size:13px;margin-top:4px}
+nav.sec{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:6px max(5vw,16px)}
+nav.sec .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto}
+nav.sec a{flex:none;text-decoration:none;font-weight:600;font-size:14px;padding:10px 12px;border-radius:6px;color:var(--navy)}
+:root[data-theme=dark] nav.sec a{color:#cfe0f5}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) nav.sec a{color:#cfe0f5}}
+nav.sec a:hover,nav.sec a:focus-visible{background:var(--soft);outline:2px solid var(--or)}
+.scroll{overflow-x:auto}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,3vw,36px);align-items:start}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.soft{background:var(--soft);border-radius:10px;padding:18px}
+.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+label{display:block;font-size:13px;font-weight:600;color:var(--mute)}
+input,select{width:100%;font:16px "Open Sans",sans-serif;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin-top:3px}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--or);outline-offset:1px}
+button{font:600 15px Montserrat,sans-serif;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chips button{background:transparent;color:var(--ink);border-color:var(--line)}
+.chips button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.big{font-family:Montserrat;font-weight:800;font-size:clamp(30px,5vw,46px);line-height:1;color:var(--navy);white-space:nowrap}
+:root[data-theme=dark] .big{color:#9cc4f0}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .big{color:#9cc4f0}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+.kpis div{border-left:3px solid var(--or);padding:2px 0 2px 10px}
+.kpis b{display:block;font:800 22px Montserrat}
+.kpis span{font-size:13px;color:var(--mute)}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Montserrat;font-size:13px;background:var(--soft)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:20px;background:var(--soft);white-space:nowrap}
+.st-x{color:var(--red);font-weight:700}.st-d{color:var(--amb);font-weight:700}.st-o{color:var(--grn);font-weight:700}
+.note{font-size:13px;color:var(--mute)}
+.warn{border-left:4px solid var(--or);background:var(--soft);padding:12px 16px;border-radius:6px;font-size:14.5px}
+ul.eq{columns:2 240px;padding-left:18px;margin:0}ul.eq li{margin-bottom:4px;break-inside:avoid}
+.bands li{margin-bottom:10px}
+details{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-bottom:10px;background:var(--card)}
+summary{cursor:pointer;font-weight:700;font-family:Montserrat;min-height:28px}
+.trk input{min-height:38px;padding:4px 6px;font-size:15px;min-width:150px}.trk input[type=number]{min-width:70px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.dlg{display:none;margin-top:10px}.dlg.on{display:block}
+textarea{width:100%;min-height:120px;font:14px ui-monospace,monospace;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--ink)}
+footer{background:var(--navy);color:#d6e3f3;padding:28px max(5vw,16px);font-size:14px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.f{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600;color:var(--mute)}.stack td:empty{display:none}}
+@media(min-width:901px){nav.sec{position:sticky}}
+@media(prefers-reduced-motion:no-preference){.fig rect.bar{transition:height .3s,y .3s}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+
+<div class="top"><div class="in"><a class="brand" href="/">DAK HealthCare Consultancy<small>Reliably different</small></a></div></div>
+<header class="hero"><div class="in">
+<h1>Plan a new hospital and keep every licence current</h1>
+<p class="lead">A planning kit for 50, 100 or any bed size: revenue projection, built-up area, water, ramps, lifts, fire and height approvals, equipment by speciality, and the licences needed in each Indian state and in the GCC, with a renewal tracker.</p>
+<span class="asof">Compiled as of 28 November 2026. Verify every requirement with the local authority before you act on it.</span>
+</div></header>
+
+<nav class="sec" aria-label="Sections"><div class="scroll">
+<a href="#revenue">Revenue</a><a href="#space">Area</a><a href="#water">Water</a><a href="#energy">Energy and green</a><a href="#building">Ramps, stairs, lifts</a><a href="#height">Height approvals</a><a href="#equipment">Equipment</a><a href="#licences">India licences</a><a href="#states">By state</a><a href="#gcc">GCC</a><a href="#tracker">Tracker</a><a href="#sources">Sources</a>
+</div></nav>
+
+<section class="band" id="revenue"><div class="in">
+<h2>Revenue projection, years 1 to 5</h2>
+<p class="lead">Change any figure and the projection updates. The starting values are sample assumptions for a private multispeciality hospital in a tier-2 city; replace them with your own market data.</p>
+<div class="chips" id="bedPresets" role="group" aria-label="Bed presets"></div>
+<div class="grid">
+<div class="card"><div class="f" id="revIn"></div></div>
+<div>
+<div class="kpis" id="revK"></div>
+<div class="fig" id="revFig" role="img" aria-label="Net revenue and EBITDA by year"><svg id="revSvg"></svg></div>
+<div class="scroll" style="margin-top:12px"><table id="revT"></table></div>
+<p class="note">Amounts in ₹ crore. EBITDA is before interest, tax, depreciation and loan repayment. Payback is capex divided by cumulative EBITDA, so it is optimistic; a lender's model should add working capital, debt service and tax.</p>
+</div></div>
+</div></section>
+
+<section class="band" id="space"><div class="in">
+<h2>How much built-up area each bed needs</h2>
+<p class="lead">Gross built-up area per bed covers wards plus every department, circulation, plant and services. Use the range that matches the scope, then check it against your FAR and the local bylaws.</p>
+<div class="grid">
+<div class="card"><div class="f">
+<div><label for="sBeds">Beds</label><input id="sBeds" type="number" min="10" value="100"></div>
+<div><label for="sType">Hospital type</label><select id="sType"></select></div>
+</div><p class="note" style="margin-top:10px" id="sNote"></p></div>
+<div><div class="kpis" id="sK"></div>
+<div class="scroll"><table id="sT"></table></div></div>
+</div>
+<h3 style="margin-top:28px">Space per bed or room, by area</h3>
+<div class="scroll"><table class="stack" id="normT"></table></div>
+<p class="note">Values marked benchmark are common planning figures, not legal minimums. Where a document sets a figure, it is named; check the latest edition and your state's clinical establishment rules, which can be stricter.</p>
+</div></section>
+
+<section class="band" id="water"><div class="in">
+<h2>Water requirement per bed</h2>
+<p class="lead">The National Building Code (Part 9, Plumbing) sets daily water supply for hospitals per bed, including laundry: 340 litres a bed for hospitals with up to 100 beds, and 450 litres a bed above 100 beds. Staff quarters and hostels are counted separately at 135 litres a person.</p>
+<div class="grid">
+<div class="card"><div class="f">
+<div><label for="wBeds">Beds</label><input id="wBeds" type="number" min="1" value="100"></div>
+<div><label for="wRes">Residents in staff quarters and hostels</label><input id="wRes" type="number" min="0" value="40"></div>
+<div><label for="wDia">Dialysis sessions a day</label><input id="wDia" type="number" min="0" value="12"></div>
+<div><label for="wDays">Days of storage</label><input id="wDays" type="number" min="0.5" step="0.5" value="1.5"></div>
+</div></div>
+<div><div class="kpis" id="wK"></div><div class="scroll"><table id="wT"></table></div>
+<p class="note">Dialysis water (treated by RO) is a benchmark of about 150 litres a 4-hour session. Fire-fighting water is stored separately from domestic water, in the quantity NBC Part 4 and the state fire service set for the building's height and occupancy.</p></div>
+</div></div></section>
+
+<section class="band" id="energy"><div class="in">
+<h2>Electricity use and green hospital design</h2>
+<p class="lead">Power is usually the second largest running cost after salaries, and air conditioning takes about half of it. Estimate the load and the yearly bill, then see what rooftop solar can offset.</p>
+<div class="grid">
+<div class="card"><div class="f">
+<div><label for="eBeds">Beds</label><input id="eBeds" type="number" min="1" value="100"></div>
+<div><label for="eArea">Built-up area, sq m</label><input id="eArea" type="number" min="100" value="8000"></div>
+<div><label for="eEpi">Energy use, kWh per sq m a year</label><input id="eEpi" type="number" min="50" value="300"></div>
+<div><label for="eKva">Connected load, kVA per bed</label><input id="eKva" type="number" min="1" step="0.5" value="8"></div>
+<div><label for="eTar">Tariff, ₹ per kWh</label><input id="eTar" type="number" min="1" step="0.25" value="9"></div>
+<div><label for="eSol">Rooftop solar, kWp</label><input id="eSol" type="number" min="0" value="150"></div>
+</div><p class="note" style="margin-top:10px">Starting values are benchmarks for a fully air-conditioned multispeciality hospital. Partly air-conditioned hospitals often run at 150 to 250 kWh per sq m a year and 3 to 5 kVA per bed.</p></div>
+<div><div class="kpis" id="eK"></div>
+<div class="scroll"><table class="stack" id="eT"></table></div></div>
+</div>
+<h3 style="margin-top:28px">Green hospital checklist</h3>
+<div class="scroll"><table class="stack" id="gnT"></table></div>
+</div></section>
+
+<section class="band" id="building"><div class="in">
+<h2>Ramps, staircases, corridors and lifts</h2>
+<div class="grid">
+<div class="card"><h3>Ramp length calculator</h3>
+<div class="f"><div><label for="rRise">Height to climb (mm)</label><input id="rRise" type="number" min="0" value="900"></div>
+<div><label for="rSlope">Slope</label><select id="rSlope"><option value="12">1:12 accessible maximum</option><option value="15">1:15 comfortable</option><option value="20" selected>1:20 stretcher preferred</option><option value="10">1:10 fire exit ramp maximum</option></select></div></div>
+<p class="big" id="rOut" style="margin-top:14px"></p><p class="note" id="rNote"></p></div>
+<div class="scroll"><table class="stack" id="bT"></table></div>
+</div></div></section>
+
+<section class="band" id="height"><div class="in">
+<h2>What changes as the building gets taller</h2>
+<p class="lead">NBC 2016 Part 4 treats a building 15 m or taller as high-rise. Some states use 18 m, 21 m or 24 m in their bylaws, so check the local definition. Height is measured as the bylaws define it, usually from ground level to the terrace.</p>
+<div class="grid">
+<div class="fig" style="min-height:440px" role="img" aria-label="Building section showing height bands at 15, 24 and 45 metres"><svg id="hSvg"></svg></div>
+<ol class="bands" id="hList"></ol>
+</div></div></section>
+
+<section class="band" id="equipment"><div class="in">
+<h2>Equipment by speciality</h2>
+<p class="lead">A core list to start the equipment plan. The final list, quantities and specifications come from the clinical team, the service scope and the biomedical engineer. Items marked AERB or PCPNDT need a licence before use.</p>
+<div class="chips" id="eqChips" role="group" aria-label="Speciality"></div>
+<div class="card"><p class="note" id="eqBasis"></p><ul class="eq" id="eqList"></ul></div>
+</div></section>
+
+<section class="band" id="licences"><div class="in">
+<h2>Licences and registrations for a hospital in India</h2>
+<p class="lead">NABH does not issue these licences, but it expects every applicable one to be current, listed with its validity, and monitored. Pick the ones that match your services, then add them to the tracker.</p>
+<div class="row" style="margin-bottom:12px">
+<div style="flex:2 1 220px"><label for="lQ">Search</label><input id="lQ" type="search" placeholder="e.g. blood, AERB, fire"></div>
+<div style="flex:1 1 160px"><label for="lC">Category</label><select id="lC"></select></div>
+<button class="ghost" id="lAdd" type="button">Add shown licences to tracker</button>
+</div>
+<p class="note" id="lCount"></p>
+<table class="stack" id="lT"></table>
+</div></section>
+
+<section class="band" id="states"><div class="in">
+<h2>Clinical establishment law by state</h2>
+<p class="lead">The registration law and authority change from state to state. Drug, PCPNDT, MTP, NDPS, AERB, BMW and transplant rules are national laws, but each is administered by a state or district authority.</p>
+<div class="row" style="margin-bottom:12px"><div style="flex:1 1 240px"><label for="stQ">Find a state</label><input id="stQ" type="search" placeholder="e.g. Tamil Nadu"></div></div>
+<table class="stack" id="stT"></table>
+</div></section>
+
+<section class="band" id="gcc"><div class="in">
+<h2>Licences for a hospital in the GCC</h2>
+<p class="lead">Each country, and in the UAE each emirate, has its own health regulator. The facility licence, every professional licence, the commercial registration and the civil defence approval are needed everywhere.</p>
+<div class="chips" id="gChips" role="group" aria-label="Country"></div>
+<table class="stack" id="gT"></table>
+<div class="row" style="margin-top:12px"><button class="ghost" id="gAdd" type="button">Add this country's list to tracker</button></div>
+</div></section>
+
+<section class="band" id="tracker"><div class="in">
+<h2>Licence tracker with expiry alerts</h2>
+<p class="lead">Rows are saved in this browser only. Keep the master copy in the Google Sheet tracker, which shows the same alerts and can be shared with the quality team. Use Copy as CSV to move rows into it.</p>
+<div class="kpis" id="tK"></div>
+<div class="row" style="margin-bottom:12px">
+<button type="button" id="tNew">Add a licence</button>
+<button class="ghost" type="button" id="tCsv">Copy as CSV</button>
+<button class="ghost" type="button" id="tClr">Clear all</button>
+<span class="note" id="tMsg" role="status"></span></div>
+<div class="dlg warn" id="tConfirm">Remove every row from this browser? <button type="button" id="tYes">Yes, clear</button> <button class="ghost" type="button" id="tNo">Keep</button></div>
+<div class="dlg" id="tCsvBox"><textarea id="tCsvTxt" readonly aria-label="CSV text"></textarea></div>
+<div class="scroll trk"><table id="tT"></table></div>
+<p class="note">Status: expired after the expiry date; due when today is inside the renewal lead time (days before expiry you must apply); OK otherwise. Rows without an expiry date show as "no date".</p>
+</div></section>
+
+<section class="band" id="sources"><div class="in">
+<h2>Sources and how to use them</h2>
+<div class="warn"><b>Verify locally.</b> This page summarises public laws and codes as of 28 November 2026 for planning. It is not legal advice. Rules, fees and validity periods change and differ by state, emirate and city. Confirm each requirement with the issuing authority, the current gazette and a qualified architect, fire consultant and lawyer before you design, apply or operate.</div>
+<ul id="srcL" style="margin-top:14px"></ul>
+</div></section>
+
+<footer><div class="in">DAK HealthCare Consultancy. Planning and compliance toolkit. Figures are planning aids, not approvals.</div></footer>
+
+<script>{
+const D={"india": [{"c": "Registration", "n": "Clinical establishment registration", "law": "Clinical Establishments (Registration and Regulation) Act 2010, or the state's own act (see state table)", "a": "State or district registering authority (DM&HO, CMO, DHO, CMOH, as per state)", "w": "Every hospital, before starting services", "v": "CEA 2010: provisional, then permanent registration (5 years). State acts set their own term", "r": 90, "d": "Application form, ownership or lease deed, building plan and occupancy certificate, staff list with council registrations, service list, fire NOC, BMW authorisation, tariff display"}, {"c": "Registration", "n": "ABDM Health Facility Registry (HFR) ID", "law": "Ayushman Bharat Digital Mission (National Health Authority)", "a": "National Health Authority, via facility.abdm.gov.in", "w": "Every facility; needed for PM-JAY and many digital claims", "v": "One-time, keep details updated", "r": 0, "d": "Facility details, registration certificate, owner identity, geo-location"}, {"c": "Registration", "n": "ROHINI hospital ID (insurance)", "law": "Insurance Information Bureau of India registry", "a": "IIB (IRDAI body)", "w": "Hospitals that will treat insured patients", "v": "One-time, update on change", "r": 0, "d": "Registration certificate, bed details, PAN, bank details"}, {"c": "Building", "n": "Building permission and occupancy / completion certificate", "law": "State town planning act and municipal building bylaws; NBC 2016 as adopted", "a": "Municipal corporation, development authority or panchayat", "w": "Before construction, and occupancy before use", "v": "One-time; fresh approval for any addition or change of use", "r": 0, "d": "Approved drawings, structural stability certificate, land title, setbacks and FAR calculation, NOCs from fire, AAI (if near airport), environment (if large)"}, {"c": "Building", "n": "Fire NOC (provisional and final)", "law": "State Fire Service Act and rules; NBC 2016 Part 4", "a": "State Fire and Emergency Services", "w": "Hospitals are institutional (Group C) occupancy. Most states require NOC above a height or area threshold, many for all hospitals", "v": "Varies by state, commonly 1 to 3 years", "r": 90, "d": "Fire drawings, equipment list and test certificates, fire drill and training records, third-party fire audit where required"}, {"c": "Building", "n": "AAI height clearance NOC", "law": "Ministry of Civil Aviation (Height Restrictions for Safeguarding of Aircraft Operations) Rules 2015 (GSR 751(E)) and amendments", "a": "Airports Authority of India via the NOCAS portal; defence NOC from the defence authority for military airfields", "w": "Sites within the aerodrome zones in the Rules or the colour coded zoning maps", "v": "Valid for the period stated on the NOC", "r": 120, "d": "Site coordinates (WGS-84), site elevation (AMSL), proposed top height, site plan, ownership"}, {"c": "Environment", "n": "Consent to Establish (CTE) and Consent to Operate (CTO)", "law": "Water (Prevention and Control of Pollution) Act 1974; Air (Prevention and Control of Pollution) Act 1981", "a": "State Pollution Control Board or Pollution Control Committee", "w": "CTE before construction; CTO before operation", "v": "CTO term set by the board and category, often 1 to 5 years", "r": 120, "d": "Project report, water balance, STP/ETP details, DG set details, BMW arrangement, fee"}, {"c": "Environment", "n": "Biomedical waste authorisation", "law": "Bio-Medical Waste Management Rules 2016 (as amended)", "a": "State Pollution Control Board or Committee", "w": "Every healthcare facility generating BMW", "v": "For bedded facilities, in line with the consent (CTO) validity", "r": 120, "d": "Form II application, CBWTF agreement, bed count, waste quantities, segregation SOP, annual report (Form IV by 30 June)"}, {"c": "Environment", "n": "Environmental Clearance", "law": "EIA Notification 2006, item 8(a) building and construction projects", "a": "State Environment Impact Assessment Authority (SEIAA)", "w": "Built-up area of 20,000 sq m and above (check current amendments)", "v": "Project-specific", "r": 0, "d": "Form 1 and 1A, conceptual plan, water and energy budget"}, {"c": "Environment", "n": "Groundwater abstraction NOC", "law": "CGWA guidelines (2020 and amendments) or state groundwater act", "a": "Central Ground Water Authority or state groundwater authority", "w": "If using borewells", "v": "Usually 3 to 5 years", "r": 90, "d": "Borewell details, water meter, recharge plan"}, {"c": "Clinical", "n": "Drug licence for hospital pharmacy (retail sale)", "law": "Drugs and Cosmetics Act 1940 and Rules 1945, Forms 20 and 21 (Form 20F for Schedule X)", "a": "State Drugs Control Administration", "w": "Any in-house pharmacy or drug store", "v": "Retained on payment of a retention fee every 5 years under the amended rules (confirm with the state)", "r": 90, "d": "Premises plan (minimum area), registered pharmacist details, refrigerator, ownership or lease, fee challan"}, {"c": "Clinical", "n": "Narcotic drugs: Recognised Medical Institution (RMI)", "law": "NDPS Act 1985 (amended 2014) and NDPS Rules, Essential Narcotic Drugs", "a": "State Drugs Controller (state authority as notified)", "w": "If storing or using morphine, fentanyl, pethidine and other essential narcotic drugs", "v": "As per state notification", "r": 90, "d": "Application, nominated doctor and pharmacist, secure storage arrangement, register formats"}, {"c": "Clinical", "n": "Rectified spirit permit", "law": "State excise act", "a": "State Excise Department", "w": "If storing rectified or absolute alcohol", "v": "Usually annual", "r": 60, "d": "Quantity requirement, storage details"}, {"c": "Clinical", "n": "Blood centre licence", "law": "Drugs and Cosmetics Rules 1945, Part X-B (Forms 27C/28C; 27E/28E for components), amended by GSR 166(E) of 11 March 2020", "a": "State Licensing Authority with approval of the Central Licence Approving Authority (CDSCO)", "w": "If running a blood centre (a storage centre has a separate approval)", "v": "Rule 122-H set 5 years; 2020 amendments changed the regime, confirm current terms with CDSCO", "r": 180, "d": "Plant layout, equipment list, medical officer and technical staff qualifications, SOPs, NACO/SBTC linkage"}, {"c": "Clinical", "n": "PCPNDT registration (ultrasound, genetic clinics)", "law": "Pre-Conception and Pre-Natal Diagnostic Techniques Act 1994 and Rules 1996", "a": "District Appropriate Authority", "w": "Every ultrasound machine or genetic facility, including portable units", "v": "5 years; apply for renewal before expiry", "r": 60, "d": "Form A, machine details and invoice, sonologist qualifications, affidavit, Form F register, display board"}, {"c": "Clinical", "n": "MTP approval of place", "law": "Medical Termination of Pregnancy Act 1971 (amended 2021) and Rules 2003", "a": "District Level Committee / Chief Medical Officer", "w": "If offering termination of pregnancy", "v": "Certificate of approval (Form B); one-time unless conditions change", "r": 0, "d": "Form A, OT and equipment details, registered medical practitioner details"}, {"c": "Clinical", "n": "Transplant centre registration (organs and tissues)", "law": "Transplantation of Human Organs and Tissues Act 1994 (amended 2011) and Rules 2014", "a": "State Appropriate Authority", "w": "Organ retrieval or transplant centres, tissue banks", "v": "5 years; apply for renewal 3 months before expiry", "r": 90, "d": "Form for registration, transplant coordinator nomination, team qualifications, ICU and OT details, Authorisation Committee"}, {"c": "Clinical", "n": "ART clinic or bank registration", "law": "Assisted Reproductive Technology (Regulation) Act 2021", "a": "State registration authority via the National ART and Surrogacy Registry", "w": "IVF or ART services", "v": "5 years", "r": 180, "d": "Infrastructure, staff qualifications, counselling arrangements"}, {"c": "Clinical", "n": "Surrogacy clinic registration", "law": "Surrogacy (Regulation) Act 2021", "a": "Appropriate Authority (state)", "w": "If offering surrogacy procedures", "v": "3 years", "r": 90, "d": "Application, facilities, staff"}, {"c": "Clinical", "n": "Mental health establishment registration", "law": "Mental Healthcare Act 2017", "a": "State Mental Health Authority", "w": "If running psychiatric in-patient beds", "v": "Provisional, then permanent registration", "r": 90, "d": "Minimum standards compliance, staff list"}, {"c": "Clinical", "n": "Ethics committee registration", "law": "New Drugs and Clinical Trials Rules 2019; DHR registration for biomedical research", "a": "CDSCO (clinical trials) and Department of Health Research (NECRBHR)", "w": "If doing clinical trials or research", "v": "5 years", "r": 120, "d": "Constitution of committee, SOPs, member CVs"}, {"c": "Radiation", "n": "AERB licence or registration (X-ray, CT, cath lab, C-arm, mammography, nuclear medicine, radiotherapy)", "law": "Atomic Energy Act 1962; Atomic Energy (Radiation Protection) Rules 2004", "a": "Atomic Energy Regulatory Board via eLORA", "w": "Every radiation-generating equipment", "v": "Typically 5 years for licence; check the certificate", "r": 90, "d": "Type-approved equipment, layout plan with shielding, RSO approval, TLD badges, QA test reports"}, {"c": "Utilities", "n": "Lift licence", "law": "State lift act or rules", "a": "State electrical inspectorate or lift inspector", "w": "Every lift and escalator", "v": "Often annual", "r": 60, "d": "Installation certificate, annual inspection, AMC"}, {"c": "Utilities", "n": "Electrical installation and DG set approval", "law": "Electricity Act 2003; CEA (Measures relating to Safety and Electric Supply) Regulations 2023", "a": "Chief Electrical Inspector (CEIG) of the state", "w": "HT installation, DG sets above the notified capacity", "v": "Periodic inspection as per regulations", "r": 60, "d": "Single-line diagram, test reports, licensed contractor certificate"}, {"c": "Utilities", "n": "PESO licences (LOX tank, gas cylinders, diesel)", "law": "Static and Mobile Pressure Vessels (Unfired) Rules 2016; Gas Cylinders Rules 2016; Petroleum Rules 2002", "a": "Petroleum and Explosives Safety Organisation", "w": "Liquid oxygen tanks, cylinder storage above exempt limits, diesel storage above exempt limits", "v": "Licence term set by PESO; renew before expiry", "r": 90, "d": "Site plan, safety distances, vessel test certificates"}, {"c": "Utilities", "n": "Boiler registration", "law": "Boilers Act (state Chief Inspector of Boilers)", "a": "State Boiler Inspectorate", "w": "If steam boilers are used (laundry, CSSD)", "v": "Usually annual inspection certificate", "r": 60, "d": "Boiler drawings, operator certificate"}, {"c": "Utilities", "n": "Legal metrology verification", "law": "Legal Metrology Act 2009", "a": "State Legal Metrology Department", "w": "Weighing scales and measures used in transactions", "v": "Usually annual or biennial stamping", "r": 30, "d": "Instrument list"}, {"c": "Support", "n": "FSSAI registration or licence", "law": "Food Safety and Standards Act 2006", "a": "FSSAI / state food safety commissioner", "w": "Kitchen, canteen, patient diet services", "v": "1 to 5 years", "r": 60, "d": "Kitchen layout, food handler medical certificates, water test"}, {"c": "Support", "n": "Ambulance registration and fitness", "law": "Motor Vehicles Act 1988; AIS-125 ambulance standard; state rules", "a": "Regional Transport Office", "w": "Each ambulance", "v": "Fitness and permit periods as per RTO", "r": 30, "d": "Vehicle papers, AIS-125 compliance, driver licence"}, {"c": "Local", "n": "Trade or health trade licence", "law": "Municipal corporation act", "a": "Municipal body", "w": "Commercial premises", "v": "Usually annual", "r": 30, "d": "Property tax receipt, occupancy certificate"}, {"c": "Local", "n": "Signage or advertisement permission", "law": "Municipal bylaws", "a": "Municipal body", "w": "External hoardings and signage", "v": "As per bylaws", "r": 30, "d": "Sign size and location"}, {"c": "Labour", "n": "Shops and establishments registration", "law": "State shops and establishments act", "a": "State Labour Department", "w": "Every establishment (some states exempt hospitals or cover them elsewhere)", "v": "State-specific, many states now lifetime", "r": 30, "d": "Employer details, staff count"}, {"c": "Labour", "n": "EPF, ESI and contract labour registrations", "law": "Labour Codes (Code on Social Security 2020, Occupational Safety, Health and Working Conditions Code 2020), in force from 21 Nov 2025", "a": "EPFO, ESIC, state labour department (Shram Suvidha portal)", "w": "Based on headcount thresholds", "v": "One-time registration, monthly and annual returns", "r": 0, "d": "Employer details, employee list, contractor details"}, {"c": "Tax", "n": "PAN, TAN, GST and professional tax", "law": "Income Tax Act, GST Acts, state professional tax act", "a": "Income Tax Department, GSTN, state commercial taxes", "w": "GST applies to non-exempt supplies (pharmacy, food, rentals)", "v": "One-time, periodic returns", "r": 0, "d": "Incorporation documents, bank account, premises proof"}, {"c": "People", "n": "Professional registrations of staff", "law": "National Medical Commission Act 2019; Nursing, Pharmacy, Dental and Allied Health councils", "a": "NMC / state medical council, state nursing and pharmacy councils", "w": "Every practitioner", "v": "As per council (some councils need renewal)", "r": 60, "d": "Registration certificates, verification log"}, {"c": "Empanelment", "n": "AB PM-JAY and state health scheme empanelment", "law": "Scheme guidelines (NHA and State Health Agency)", "a": "State Health Agency via the HEM portal", "w": "To treat scheme beneficiaries", "v": "As per empanelment term", "r": 90, "d": "HFR ID, registration, fire NOC, BMW authorisation, bed and staff details, NABH or NQAS status for incentive"}, {"c": "Empanelment", "n": "CGHS, ECHS, ESIC, Railways and PSU tie-ups", "law": "Scheme empanelment notices", "a": "CGHS city office, ECHS regional centre, ESIC regional office, railway zone", "w": "To treat central government, ex-servicemen and insured worker patients", "v": "Usually 2 to 3 years; NABH/NABL affects rates", "r": 120, "d": "Accreditation certificates, tariff, licences, bank guarantee where required"}, {"c": "Empanelment", "n": "Insurers and TPAs (PPN and cashless networks)", "law": "IRDAI health insurance regulations and insurer contracts", "a": "Insurance companies and TPAs", "w": "Cashless insured patients", "v": "Contract term", "r": 60, "d": "ROHINI ID, tariff, accreditation, licences"}, {"c": "Accreditation", "n": "NABH accreditation (entry level or full)", "law": "Voluntary (linked to scheme rates and empanelments)", "a": "National Accreditation Board for Hospitals and Healthcare Providers (QCI)", "w": "Voluntary", "v": "Full accreditation cycle is set by NABH (renewal assessment before expiry)", "r": 180, "d": "Application, self-assessment, current statutory licence list with validity, policies, KPIs"}, {"c": "Accreditation", "n": "NABL accreditation (laboratory)", "law": "Voluntary (ISO 15189)", "a": "National Accreditation Board for Testing and Calibration Laboratories", "w": "Voluntary", "v": "Cycle set by NABL with surveillance", "r": 180, "d": "Quality manual, EQAS, IQC records"}], "states": [["Andhra Pradesh", "AP Allopathic Private Medical Care Establishments (Registration and Regulation) Act 2002", "District Registration Authority (DM&HO)", "Dr NTR Vaidya Seva (Aarogyasri) with PM-JAY"], ["Telangana", "Allopathic Private Medical Care Establishments (Registration and Regulation) Act 2002, as applied to Telangana", "District Registration Authority (DM&HO)", "Aarogyasri with PM-JAY"], ["Tamil Nadu", "Tamil Nadu Private Clinical Establishments (Regulation) Act 1997 and Rules 2018", "Joint Director of Health Services (district)", "CMCHIS with PM-JAY"], ["Karnataka", "Karnataka Private Medical Establishments Act 2007 (amended 2017)", "District Registration and Grievance Redressal Authority", "AB-Arogya Karnataka"], ["Kerala", "Kerala Clinical Establishments (Registration and Regulation) Act 2018", "District Registering Authority", "KASP with PM-JAY"], ["Maharashtra", "Maharashtra (Bombay) Nursing Homes Registration Act 1949 and Rules", "Municipal health officer or civil surgeon", "MJPJAY with PM-JAY"], ["Gujarat", "Gujarat Clinical Establishments (Registration and Regulation) Act 2021", "District registering authority", "PMJAY-MA"], ["Delhi", "Delhi Nursing Homes Registration Act 1953", "Directorate General of Health Services, Delhi", "PM-JAY (from 2025) and Delhi schemes"], ["West Bengal", "West Bengal Clinical Establishments (Registration, Regulation and Transparency) Act 2017", "CMOH as licensing authority; WB Clinical Establishment Regulatory Commission", "Swasthya Sathi"], ["Odisha", "Odisha Clinical Establishments (Control and Regulation) Act 1990 (amended)", "Chief District Medical Officer", "GJAY with PM-JAY"], ["Madhya Pradesh", "MP Upcharyagriha Tatha Rujopchar Sambandhi Sthapanaye (Registrikaran Tatha Anugyapan) Adhiniyam 1973", "Chief Medical and Health Officer", "PM-JAY"], ["Chhattisgarh", "Chhattisgarh Rajya Upcharyagriha Tatha Rujopchar Sambandhi Sthapanaye Anugyapan Adhiniyam 2010", "Chief Medical and Health Officer", "Shaheed Veer Narayan Singh Ayushman Swasthya Yojana with PM-JAY"], ["Punjab", "Punjab Clinical Establishments (Registration and Regulation) Act 2020", "District registering authority", "Mukh Mantri Sehat scheme with PM-JAY"], ["Uttar Pradesh", "Clinical Establishments Act 2010 (adopted)", "District Registering Authority (CMO)", "PM-JAY and Mukhyamantri Jan Arogya Abhiyan"], ["Bihar", "Clinical Establishments Act 2010 (adopted)", "District Registering Authority", "PM-JAY"], ["Jharkhand", "Clinical Establishments Act 2010 (adopted)", "District Registering Authority", "PM-JAY (Mukhyamantri Jan Arogya)"], ["Rajasthan", "Clinical Establishments Act 2010 (adopted)", "District Registering Authority", "MAA Yojana"], ["Haryana", "Clinical Establishments Act 2010 (adopted)", "District Registering Authority", "PM-JAY and Chirayu Haryana"], ["Himachal Pradesh", "Clinical Establishments Act 2010 (adopted)", "District Registering Authority", "PM-JAY and HIMCARE"], ["Uttarakhand", "Clinical Establishments Act 2010 (adopted)", "District Registering Authority", "Ayushman Uttarakhand"], ["Assam", "Clinical Establishments Act 2010 (adopted)", "District Registering Authority", "PM-JAY and state schemes"], ["Arunachal, Mizoram, Sikkim", "Clinical Establishments Act 2010 (adopted)", "District Registering Authority", "PM-JAY and state schemes"], ["Manipur", "Manipur Nursing Homes and Clinics Registration Act 1992", "State health directorate", "PM-JAY"], ["Meghalaya", "Meghalaya Nursing Homes (Licensing and Registration) Act 1993", "State health directorate", "MHIS with PM-JAY"], ["Nagaland", "Nagaland Health Care Establishments Act 1997", "State health directorate", "PM-JAY"], ["Goa, Tripura", "State rules: check with the Directorate of Health Services", "State health directorate", "PM-JAY and state schemes"], ["Union Territories", "Clinical Establishments Act 2010 applies in most UTs (Chandigarh, Puducherry, Andaman and Nicobar, Lakshadweep, Dadra and Nagar Haveli and Daman and Diu); check J&K and Ladakh", "UT registering authority", "PM-JAY (SEHAT in J&K)"]], "gcc": [{"k": "Oman", "items": [["Private health establishment licence", "Ministry of Health, Directorate General of Private Health Establishments", "Facility licence before opening, renewed periodically"], ["Professional licences", "Ministry of Health (with Oman Medical Specialty Board for specialty recognition)", "Each doctor, nurse and allied professional"], ["Commercial registration", "Ministry of Commerce, Industry and Investment Promotion (Oman Business Platform)", "Company and activity registration"], ["Municipality building and health permits", "Municipality (Muscat Municipality or regional)", "Building permit and completion"], ["Civil defence approval", "Civil Defence and Ambulance Authority", "Fire and life safety approval and renewal"], ["Radiation permit", "Environment Authority (radiation protection)", "X-ray, CT and nuclear medicine"], ["Controlled drugs permit", "Ministry of Health, pharmacy and drug control", "Narcotic and psychotropic medicines"], ["Healthcare waste", "Environment Authority and approved waste contractor", "Environmental permit and waste contract"]]}, {"k": "UAE, Dubai", "items": [["Health facility licence", "Dubai Health Authority (DHA), Health Regulation Sector", "Initial approval, final inspection, annual renewal"], ["Professional licences", "DHA (Sheryan system)", "Each professional, renewed periodically"], ["Trade licence", "Department of Economy and Tourism (or free zone authority such as DHCC)", "Commercial licence"], ["Building and fire", "Dubai Municipality and Dubai Civil Defence", "Building completion and fire safety certificates"], ["Radiation licence", "Federal Authority for Nuclear Regulation (FANR)", "Each radiation source and device"], ["Controlled medicines", "DHA pharmacy and MOHAP for narcotic import", "Narcotic and controlled drug permits"]]}, {"k": "UAE, Abu Dhabi", "items": [["Healthcare facility licence", "Department of Health Abu Dhabi (DOH)", "Licence and annual renewal; DOH expects hospitals to hold recognised accreditation"], ["Professional licences", "DOH (TAMM / DOH licensing)", "Each professional"], ["Commercial licence", "Abu Dhabi Department of Economic Development", "Commercial registration"], ["Fire and building", "Abu Dhabi Civil Defence and municipality", "Completion and fire certificates"], ["Radiation licence", "FANR", "Radiation sources and devices"]]}, {"k": "UAE, Northern Emirates", "items": [["Health facility licence", "Ministry of Health and Prevention (MOHAP)", "Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah, Fujairah"], ["Professional licences", "MOHAP", "Each professional"], ["Trade licence and civil defence", "Emirate economic department and civil defence", "Commercial and fire approvals"], ["Radiation licence", "FANR", "Radiation sources and devices"]]}, {"k": "Bahrain", "items": [["Healthcare facility licence", "National Health Regulatory Authority (NHRA)", "Licence before opening; renewal and NHRA national accreditation programme"], ["Professional licences", "NHRA", "Each professional"], ["Commercial registration", "Ministry of Industry and Commerce (Sijilat)", "Company registration"], ["Civil defence", "General Directorate of Civil Defence", "Fire safety certificate"], ["Radiation and environment", "Supreme Council for Environment", "Radiation permits and environmental approvals"], ["Pharmacy and controlled drugs", "NHRA pharmacy regulation", "Pharmacy licence and controlled drug registers"]]}, {"k": "Saudi Arabia", "items": [["Private health facility licence", "Ministry of Health (Seha / licensing platform)", "Licence and renewal; CBAHI accreditation is required for hospitals"], ["Professional classification and licence", "Saudi Commission for Health Specialties (SCFHS) and MOH", "Each professional"], ["Commercial registration and investment licence", "Ministry of Commerce; Ministry of Investment (MISA) for foreign investors", "Company registration"], ["Civil defence", "General Directorate of Civil Defense (Salamah)", "Fire safety licence"], ["Radiation licence", "Nuclear and Radiological Regulatory Commission (NRRC)", "Radiation devices"], ["Medicines and devices", "Saudi Food and Drug Authority (SFDA)", "Pharmacy, controlled drugs, device registration"]]}, {"k": "Qatar", "items": [["Healthcare facility licence", "Ministry of Public Health (MOPH), Healthcare Facilities Licensing", "Licence and renewal"], ["Professional licences", "MOPH Department of Healthcare Professions", "Each professional"], ["Commercial registration", "Ministry of Commerce and Industry", "Company registration"], ["Civil defence", "Qatar Civil Defence", "Fire safety approvals"], ["Radiation licence", "Ministry of Environment and Climate Change (radiation protection)", "Radiation devices"]]}, {"k": "Kuwait", "items": [["Private medical facility licence", "Ministry of Health, private medical licensing", "Licence and renewal"], ["Professional licences", "Ministry of Health", "Each professional"], ["Commercial licence", "Ministry of Commerce and Industry", "Company registration"], ["Fire and municipality", "Kuwait Fire Force and Kuwait Municipality", "Fire and building approvals"], ["Radiation", "Ministry of Health, radiation protection", "Radiation devices"]]}], "equip": [{"k": "Emergency and triage", "b": "Per resuscitation bay", "i": ["Multipara monitor", "Defibrillator with pacing", "Transport ventilator", "Suction (wall and portable)", "Crash cart with airway kit and video laryngoscope", "ECG machine", "Infusion and syringe pumps", "Point-of-care tests (glucometer, ABG)", "Spine board, splints, stretchers and wheelchairs", "Portable X-ray access and bedside ultrasound"]}, {"k": "ICU (medical and surgical)", "b": "Per ICU bed", "i": ["ICU ventilator (about 1 per bed for level 3)", "Multipara monitor with central station", "Infusion pumps (3 to 4) and syringe pumps", "Defibrillator (1 per 6 to 8 beds)", "ABG analyser", "Bedside ultrasound and portable X-ray", "Air mattresses and ICU beds", "Suction and oxygen outlets (2 each per bed)", "Warmer, DVT pumps, bronchoscope"]}, {"k": "Operation theatre (general)", "b": "Per OT", "i": ["Anaesthesia workstation with monitoring", "OT table (general or orthopaedic)", "LED OT lights", "Electrosurgical unit", "Suction units", "C-arm (shared)", "Laparoscopy tower (shared)", "Defibrillator", "Instrument sets by speciality", "Patient warmer, pre-op and recovery monitors"]}, {"k": "Obstetrics and labour room", "b": "Per labour table", "i": ["Labour table", "Fetal monitor (CTG)", "Newborn care corner with radiant warmer", "Bag and mask (neonatal sizes)", "Vacuum extractor", "Delivery and episiotomy sets", "PPH kit and eclampsia tray", "Ultrasound (PCPNDT registration needed)"]}, {"k": "Neonatal care (NICU / SNCU)", "b": "Per cot", "i": ["Radiant warmer or incubator", "Phototherapy unit", "Neonatal ventilator / CPAP", "Syringe pumps", "Pulse oximeter and monitor", "Neonatal resuscitation kit", "Blood gas and bilirubinometer access"]}, {"k": "Radiology and imaging", "b": "Per department", "i": ["Digital X-ray (AERB)", "Ultrasound with colour Doppler (PCPNDT)", "CT scanner (AERB licence)", "MRI (no AERB, but site planning for magnet)", "Mammography (AERB)", "PACS and lead aprons, TLD badges"]}, {"k": "Laboratory", "b": "Per department", "i": ["Haematology analyser", "Biochemistry analyser", "Electrolyte analyser", "Coagulation analyser", "Immunoassay analyser", "Microscopes and centrifuges", "Biosafety cabinet", "Blood bank refrigerator", "LIS and barcode printer"]}, {"k": "Cardiology", "b": "Per department", "i": ["Cath lab (AERB)", "Echocardiography", "TMT", "Holter", "IABP", "Temporary pacemaker", "Cardiac monitors"]}, {"k": "Nephrology and dialysis", "b": "Per dialysis station", "i": ["Haemodialysis machine (separate for positive patients)", "RO water plant", "Dialyser reprocessing (if used)", "Dialysis chair or bed", "Monitor and defibrillator in unit"]}, {"k": "Orthopaedics", "b": "Per OT and ward", "i": ["Orthopaedic OT table", "C-arm (AERB)", "Power drills and saws", "Arthroscopy set", "Traction sets", "Plaster room set"]}, {"k": "Ophthalmology and ENT", "b": "Per department", "i": ["Operating microscope", "Phaco machine", "Slit lamp", "Autorefractometer", "A-scan / biometry", "ENT treatment unit", "Audiometer", "Endoscopes"]}, {"k": "CSSD and support", "b": "Per hospital", "i": ["Steam autoclaves (sized to OT load)", "ETO or plasma sterilizer", "Washer disinfector", "Ultrasonic cleaner", "Sealing machine", "Biological and chemical indicator incubator", "Laundry, kitchen and medical gas manifold"]}]};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const cr=x=>(x/1e7).toLocaleString('en-IN',{maximumFractionDigits:1});
+const num=x=>Math.round(x).toLocaleString('en-IN');
+
+/* ---------- revenue ---------- */
+const RF=[
+ ['beds','Beds',100,1],['arpob','ARPOB, ₹ per occupied bed day',18000,500],
+ ['o1','Occupancy year 1 (%)',40,1],['o2','Occupancy year 2 (%)',55,1],['o3','Occupancy year 3 (%)',65,1],['o4','Occupancy year 4 (%)',72,1],['o5','Occupancy year 5 (%)',75,1],
+ ['opd','OPD visits a day at maturity',250,10],['opr','OPD revenue per visit incl. diagnostics, ₹',900,50],['odays','OPD days a year',310,1],
+ ['esc','Tariff increase a year (%)',5,0.5],['sch','Share of revenue from schemes (%)',30,1],['disc','Scheme rate below cash tariff (%)',35,1],
+ ['var','Drugs and consumables (% of net revenue)',28,1],['doc','Doctor fees (% of net revenue)',20,1],
+ ['staff','Staff cost per bed per month, ₹',70000,1000],['sal','Salary increase a year (%)',6,0.5],
+ ['oh','Utilities, maintenance, admin, marketing per month, ₹ lakh',40,1],['capex','Project cost per bed excl. land, ₹ lakh',60,1]];
+let R=Object.assign(Object.fromEntries(RF.map(f=>[f[0],f[2]])),LS.get('dak-rev',{}));
+$('#revIn').innerHTML=RF.map(f=>`<div${f[0]==='beds'||f[0]==='arpob'?'':''}><label for="r_${f[0]}">${esc(f[1])}</label><input id="r_${f[0]}" type="number" step="${f[3]}" value="${esc(R[f[0]])}"></div>`).join('');
+$('#bedPresets').innerHTML=[50,100,150,200,300].map(b=>`<button type="button" data-b="${b}">${b} beds</button>`).join('');
+function calc(){
+ const y=[];let cum=0;const capex=R.beds*R.capex*1e5;const om=R.o5||1;
+ for(let i=0;i<5;i++){
+  const occ=R['o'+(i+1)]/100,t=Math.pow(1+R.esc/100,i);
+  const bd=R.beds*occ*365,ip=bd*R.arpob*t;
+  const op=R.opd*(R['o'+(i+1)]/om)*R.odays*R.opr*t;
+  const gross=ip+op,net=gross*(1-(R.sch/100)*(R.disc/100));
+  const vc=net*(R.var+R.doc)/100,st=R.beds*R.staff*12*Math.pow(1+R.sal/100,i),oh=R.oh*1e5*12*t;
+  const e=net-vc-st-oh;cum+=e;y.push({occ,bd,ip,op,gross,net,vc,st,oh,e,cum,m:net?e/net:0});
+ }
+ let pb='';const k=y.findIndex(r=>r.cum>=capex);
+ if(k>=0)pb='Year '+(k+1);else if(y[4].e>0)pb='About year '+(5+Math.ceil((capex-y[4].cum)/y[4].e));else pb='Not reached';
+ return {y,capex,pb};
+}
+function drawRev(){
+ const {y,capex,pb}=calc();
+ $('#revK').innerHTML=[[cr(y[4].net),'Net revenue year 5, ₹ crore'],[cr(y[4].e),'EBITDA year 5, ₹ crore'],[(y[4].m*100).toFixed(0)+'%','EBITDA margin year 5'],[cr(capex),'Project cost, ₹ crore'],[pb,'Simple payback']].map(k=>`<div><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join('');
+ const rows=[['Occupancy',r=>(r.occ*100).toFixed(0)+'%'],['Occupied bed days',r=>num(r.bd)],['IPD revenue',r=>cr(r.ip)],['OPD and diagnostics',r=>cr(r.op)],['Gross revenue',r=>cr(r.gross)],['Net revenue after scheme rates',r=>cr(r.net)],['Drugs, consumables, doctor fees',r=>cr(r.vc)],['Staff',r=>cr(r.st)],['Overheads',r=>cr(r.oh)],['EBITDA',r=>cr(r.e)],['EBITDA margin',r=>(r.m*100).toFixed(0)+'%'],['Cumulative EBITDA',r=>cr(r.cum)]];
+ $('#revT').innerHTML='<thead><tr><th>₹ crore</th>'+[1,2,3,4,5].map(i=>`<th class="n">Year ${i}</th>`).join('')+'</tr></thead><tbody>'+rows.map(r=>`<tr><td${r[0]==='EBITDA'?' style="font-weight:700"':''}>${r[0]}</td>${y.map(v=>`<td class="n">${r[1](v)}</td>`).join('')}</tr>`).join('')+'</tbody>';
+ const s=$('#revSvg'),W=s.clientWidth||600,H=s.clientHeight||300,pl=W<520?8:44,pb2=28,pt=16;
+ const mx=Math.max(...y.map(r=>r.net),1),mn=Math.min(0,...y.map(r=>r.e));const sc=v=>pt+(H-pt-pb2)*(mx-v)/(mx-mn);
+ const bw=(W-pl-10)/5;let g='';
+ if(W>=520)for(let i=0;i<=4;i++){const v=mn+(mx-mn)*i/4;g+=`<line x1="${pl}" x2="${W}" y1="${sc(v)}" y2="${sc(v)}" stroke="currentColor" opacity=".12"/><text x="${pl-6}" y="${sc(v)+4}" text-anchor="end" font-size="12" fill="currentColor" opacity=".7">${cr(v)}</text>`}
+ y.forEach((r,i)=>{const x=pl+i*bw+bw*.14,w=bw*.34;
+  g+=`<rect class="bar" x="${x}" y="${sc(r.net)}" width="${w}" height="${Math.max(1,sc(0)-sc(r.net))}" fill="#17497f" rx="3"/>`;
+  const ey=r.e>=0?sc(r.e):sc(0),eh=Math.abs(sc(r.e)-sc(0));
+  g+=`<rect class="bar" x="${x+w+4}" y="${ey}" width="${w}" height="${Math.max(1,eh)}" fill="#e89a1c" rx="3"/>`;
+  g+=`<text x="${x+w+2}" y="${H-8}" text-anchor="middle" font-size="12" fill="currentColor">Y${i+1}</text>`;});
+ g+=`<line x1="${pl}" x2="${W}" y1="${sc(0)}" y2="${sc(0)}" stroke="currentColor" opacity=".4"/>`;
+ g+=`<g font-size="12" fill="currentColor"><rect x="${pl+6}" y="4" width="10" height="10" fill="#17497f"/><text x="${pl+20}" y="13">Net revenue</text><rect x="${pl+110}" y="4" width="10" height="10" fill="#e89a1c"/><text x="${pl+124}" y="13">EBITDA</text></g>`;
+ s.innerHTML=g;
+ document.querySelectorAll('#bedPresets button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.b===+R.beds)));
+}
+$('#revIn').addEventListener('input',e=>{const k=e.target.id.slice(2);const v=parseFloat(e.target.value);if(!isNaN(v)){R[k]=v;LS.set('dak-rev',R);drawRev()}});
+$('#bedPresets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;R.beds=+b.dataset.b;$('#r_beds').value=R.beds;LS.set('dak-rev',R);drawRev()});
+const roR=new ResizeObserver(drawRev);roR.observe($('#revSvg'));
+
+/* ---------- space ---------- */
+const TY=[['Secondary care (general, maternity, basic ICU)',55,70],['Multispeciality (ICU, cath lab, several OTs)',70,90],['Tertiary or super speciality',90,110],['Teaching hospital (with academic areas)',100,130]];
+$('#sType').innerHTML=TY.map((t,i)=>`<option value="${i}"${i===1?' selected':''}>${esc(t[0])}</option>`).join('');
+const SPLIT=[['Wards and rooms',30],['Critical care (ICU, HDU, NICU)',9],['OT, procedure and cath lab',8],['OPD and consultation',9],['Diagnostics (lab, imaging)',9],['Emergency',4],['Support (CSSD, kitchen, laundry, stores, pharmacy, BMW)',12],['Administration and amenities',8],['Engineering and plant (HVAC, electrical, gases, water)',7],['Mortuary and other',4]];
+function drawSpace(){
+ const b=+$('#sBeds').value||0,t=TY[+$('#sType').value],lo=b*t[1],hi=b*t[2],mid=(lo+hi)/2,f=10.7639;
+ $('#sK').innerHTML=[[num(lo)+' to '+num(hi),'Total built-up, sq m'],[num(lo*f)+' to '+num(hi*f),'Total built-up, sq ft'],[t[1]+' to '+t[2],'Sq m per bed'],[num(t[1]*f)+' to '+num(t[2]*f),'Sq ft per bed']].map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+ $('#sT').innerHTML='<thead><tr><th>Typical split at mid-range</th><th class="n">Share</th><th class="n">Sq m</th><th class="n">Sq ft</th></tr></thead><tbody>'+SPLIT.map(s=>`<tr><td>${esc(s[0])}</td><td class="n">${s[1]}%</td><td class="n">${num(mid*s[1]/100)}</td><td class="n">${num(mid*s[1]/100*f)}</td></tr>`).join('')+'</tbody>';
+ $('#sNote').textContent='Benchmark ranges for gross built-up area per bed in Indian practice. A small hospital with few departments sits at the low end; heavy diagnostics, many OTs or single rooms push it up.';
+}
+$('#sBeds').addEventListener('input',drawSpace);$('#sType').addEventListener('change',drawSpace);drawSpace();
+const NORM=[
+ ['General ward bed','7 to 9.5 sq m (75 to 100 sq ft) per bed','At least 1 m clear between beds; 1.5 m preferred for infection control','Benchmark; check IPHS 2022 and state CE rules'],
+ ['Private or single room','14 to 18 sq m (150 to 195 sq ft) plus toilet','Bed access on three sides','Benchmark'],
+ ['ICU bed (open bay)','14 to 20 sq m (150 to 215 sq ft) per bed','Isolation cubicle 18 to 25 sq m; 2 oxygen and 2 suction outlets per bed','ISCCM ICU planning guidance; PM-ABHIM Critical Care Block guidelines 2022'],
+ ['NICU or SNCU cot','About 9 sq m (100 sq ft) per cot including circulation','Hand-wash station near the entry','Benchmark; check the MoHFW SNCU operational guide'],
+ ['Operation theatre','General 36 to 42 sq m; major or modular 42 to 56 sq m','Orthopaedic, cardiac, neuro and robotic OTs need the upper end','Benchmark; check NABH and state CE rules'],
+ ['Labour room (LDR)','About 25 to 30 sq m per labour table area','Newborn care corner in the same room','Benchmark; check LaQshya guidelines'],
+ ['Dialysis station','8 to 10 sq m per station','Separate area for positive patients','Benchmark'],
+ ['Corridor in patient areas','2.4 m clear width','Allows two beds to pass','NBC 2016 (hospital buildings)']];
+$('#normT').innerHTML='<thead><tr><th>Area</th><th>Space</th><th>Notes</th><th>Basis</th></tr></thead><tbody>'+NORM.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')+'</tbody>';
+
+/* ---------- water ---------- */
+function drawWater(){
+ const b=+$('#wBeds').value||0,res=+$('#wRes').value||0,dia=+$('#wDia').value||0,days=+$('#wDays').value||0;
+ const rate=b>100?450:340,hb=b*rate,hr=res*135,hd=dia*150,tot=hb+hr+hd;
+ $('#wK').innerHTML=[[num(tot),'Litres a day'],[(tot/1000).toFixed(1),'Cubic metres a day'],[num(tot*days),'Domestic storage, litres'],[rate,'Litres per bed a day (NBC)']].map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+ $('#wT').innerHTML='<thead><tr><th>Use</th><th class="n">Basis</th><th class="n">Litres a day</th></tr></thead><tbody>'+[['Hospital beds, incl. laundry',b+' beds × '+rate,hb],['Staff quarters and hostels',res+' × 135',hr],['Dialysis (RO) benchmark',dia+' × 150',hd],['Total','',tot]].map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${num(r[2])}</td></tr>`).join('')+'</tbody>';
+}
+['#wBeds','#wRes','#wDia','#wDays'].forEach(i=>$(i).addEventListener('input',drawWater));drawWater();
+
+
+/* ---------- energy ---------- */
+function drawE(){
+ const b=+$('#eBeds').value||0,a=+$('#eArea').value||0,epi=+$('#eEpi').value||0,kva=+$('#eKva').value||0,tar=+$('#eTar').value||0,sol=+$('#eSol').value||0;
+ const kwh=a*epi,solk=sol*1400,net=Math.max(0,kwh-solk);
+ $('#eK').innerHTML=[[num(kwh),'kWh a year'],[cr(kwh*tar),'Power bill, ₹ crore a year'],[num(b?kwh/b/365:0),'kWh per bed a day'],[num(b*kva),'Connected load, kVA'],[cr(solk*tar),'Solar saving, ₹ crore a year'],[(kwh?solk/kwh*100:0).toFixed(0)+'%','Share met by solar']].map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+ const sp=[['Air conditioning and ventilation',52],['Lighting',12],['Medical equipment and imaging',14],['Kitchen, laundry, CSSD (electric)',8],['Pumps, lifts and other',14]];
+ $('#eT').innerHTML='<thead><tr><th>Typical share of use</th><th class="n">Share</th><th class="n">kWh a year</th></tr></thead><tbody>'+sp.map(s=>`<tr><td>${s[0]}</td><td class="n">${s[1]}%</td><td class="n">${num(kwh*s[1]/100)}</td></tr>`).join('')+`<tr><td>Bought from grid after solar</td><td class="n"></td><td class="n">${num(net)}</td></tr></tbody>`;
+}
+['#eBeds','#eArea','#eEpi','#eKva','#eTar','#eSol'].forEach(i=>$(i).addEventListener('input',drawE));drawE();
+const GN=[
+ ['Energy code','Design to the Energy Conservation Building Code (ECBC 2017), which applies to buildings with a connected load of 100 kW or contract demand of 120 kVA and above, where the state has notified it','Bureau of Energy Efficiency'],
+ ['Rating','IGBC Green Healthcare or GRIHA rating; set the target before design starts','IGBC (CII) and GRIHA Council'],
+ ['Orientation and envelope','Long faces north and south, shaded windows, roof insulation, high-performance glass','ECBC 2017 envelope requirements'],
+ ['HVAC','Efficient chillers with VFDs, heat recovery wheels in non-critical areas, separate AHUs for OT and ICU with HEPA, BMS control','ECBC 2017; NABH and ASHRAE 170 for clinical areas'],
+ ['Lighting','LED throughout, daylight sensors in corridors and offices','Benchmark'],
+ ['Solar','Rooftop solar under net metering; about 1,400 kWh a year per kWp in most of India','MNRE rooftop programme; state net-metering rules'],
+ ['Water reuse','STP with treated water for flushing, gardening and cooling towers; low-flow fixtures; rainwater harvesting (mandatory under most bylaws)','NBC 2016 Part 9; CPCB; local bylaws'],
+ ['Waste','Segregation at source, CBWTF tie-up, mercury-free equipment, plastic reduction','BMW Rules 2016'],
+ ['Backup power','DG sets sized for critical loads with CPCB-compliant emissions and acoustic enclosures; UPS for OT, ICU and IT','CPCB DG norms; CEA regulations']];
+$('#gnT').innerHTML='<thead><tr><th>Area</th><th>What to do</th><th>Basis</th></tr></thead><tbody>'+GN.map(r=>`<tr>${r.map((c,j)=>`<td>${j?esc(c):'<b>'+esc(c)+'</b>'}</td>`).join('')}</tr>`).join('')+'</tbody>';
+
+/* ---------- ramps and building ---------- */
+function drawRamp(){
+ const rise=+$('#rRise').value||0,sl=+$('#rSlope').value,run=rise*sl/1000,land=sl===10?0:Math.max(0,Math.ceil(run/9)-1);
+ $('#rOut').textContent=run.toFixed(1)+' m of ramp';
+ $('#rNote').textContent=`At 1:${sl}, a ${num(rise)} mm rise needs ${run.toFixed(1)} m of sloped run`+(land?`, plus ${land} intermediate landing${land>1?'s':''} of 1.5 m if landings are placed every 9 m of run`:'')+', plus 1.5 m × 1.5 m landings at top and bottom. Handrails on both sides; clear width at least 1.2 m, and 1.8 m or more where beds and stretchers pass.';
+}
+['#rRise','#rSlope'].forEach(i=>$(i).addEventListener('input',drawRamp));drawRamp();
+const BR=[
+ ['Accessible ramp','Slope not steeper than 1:12; landings at top, bottom and at intervals; handrails both sides','NBC 2016 Part 3 (Annex B) and Harmonised Guidelines for Universal Accessibility 2021'],
+ ['Stretcher and patient ramp','1:12 maximum; 1:15 to 1:20 preferred for pushing beds and trolleys','Benchmark for hospitals'],
+ ['Fire exit ramp','Slope not steeper than 1:10','NBC 2016 Part 4'],
+ ['Staircases','At least two; minimum width 2.0 m for hospitals; riser not more than 150 mm; tread at least 300 mm; headroom 2.2 m','NBC 2016 Part 4'],
+ ['Fire lift','Required in buildings 15 m and taller; at least 545 kg (8 persons); reaches the top floor within about 1 minute; on standby power','NBC 2016 Part 4'],
+ ['Bed or stretcher lift','At least one wherever patients are on upper floors; car large enough for a bed with attendant and equipment','NBC 2016 Part 8 and IS 14665; plan about one bed lift per 75 to 100 upper-floor beds (benchmark)'],
+ ['Refuge areas','In buildings above 24 m, at or just above 24 m and then about every 15 m','NBC 2016 Part 4'],
+ ['Horizontal evacuation','Each patient floor divided into fire and smoke compartments so patients can be moved sideways','NBC 2016 Part 4 (Group C institutional)'],
+ ['Fire systems','Extinguishers, detection and alarm, hydrants and risers, sprinklers, pumps and tanks, scaled by height and area','NBC 2016 Part 4, Table for Group C-1, and the state fire rules']];
+$('#bT').innerHTML='<thead><tr><th>Element</th><th>Requirement</th><th>Basis</th></tr></thead><tbody>'+BR.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')+'</tbody>';
+
+/* ---------- height ---------- */
+const HB=[
+ ['Below 15 m','Building permission and occupancy certificate. Fire NOC as the state requires (most states require it for hospitals). Two staircases, accessible ramp, bed lift for upper patient floors.'],
+ ['15 m and above (high-rise)','Fire NOC at plan stage and before occupancy. Fire lift, automatic sprinklers, wet riser and downcomer, detection and public address, fire pumps and dedicated tanks, standby power, motorable access around the building, larger setbacks as per bylaws.'],
+ ['24 m and above','Refuge areas, staircase and lift lobby pressurisation, larger fire water storage, fire control room. Some states call for a high-rise committee review.'],
+ ['45 m to 60 m and above','Special high-rise approvals in several cities, more refuge floors, structural peer review. Helipad on the roof needs DGCA approval.'],
+ ['Near an airport (any height)','AAI height clearance NOC through NOCAS if the site falls in the aerodrome zones or colour coded zoning maps. Defence airfields need a separate defence NOC.'],
+ ['20,000 sq m built-up and above (any height)','Environmental Clearance from SEIAA under the EIA Notification 2006, before construction starts.']];
+$('#hList').innerHTML=HB.map(h=>`<li><b>${esc(h[0])}.</b> ${esc(h[1])}</li>`).join('');
+function drawH(){
+ const s=$('#hSvg'),W=s.clientWidth||500,H=s.clientHeight||440,gy=H-30,top=20,mx=60,sc=m=>gy-(gy-top)*m/mx;
+ const bx=W*.18,bw=Math.min(W*.38,220);let g=`<rect x="0" y="${gy}" width="${W}" height="30" fill="#7a8f6a" opacity=".35"/>`;
+ [[15,'#e89a1c','15 m high-rise'],[24,'#c7631a','24 m refuge'],[45,'#8e3b2e','45 m special']].forEach(b=>{g+=`<line x1="0" x2="${W}" y1="${sc(b[0])}" y2="${sc(b[0])}" stroke="${b[1]}" stroke-width="2" stroke-dasharray="6 5"/><text x="${bx+bw+12}" y="${sc(b[0])-6}" font-size="13" font-weight="700" fill="${b[1]}">${b[2]}</text>`});
+ const fl=16,fh=3.3;for(let i=0;i<fl;i++){const y=sc((i+1)*fh);g+=`<rect x="${bx}" y="${y}" width="${bw}" height="${sc(i*fh)-y}" fill="${i%2?'#1f5a96':'#17497f'}" stroke="#0e2f55"/>`;for(let j=0;j<5;j++)g+=`<rect x="${bx+10+j*(bw-20)/5}" y="${y+5}" width="${(bw-20)/5-8}" height="${Math.max(2,sc(i*fh)-y-10)}" fill="#cfe3f8" opacity=".75"/>`}
+ g+=`<rect x="${bx-4}" y="${sc(fl*fh)-6}" width="${bw+8}" height="6" fill="#0e2f55"/><text x="${bx+bw/2}" y="${H-10}" text-anchor="middle" font-size="12" fill="currentColor">Ground</text>`;
+ g+=`<rect x="${bx+bw*.38}" y="${sc(fl*fh)-26}" width="${bw*.24}" height="20" fill="#e89a1c"/><text x="${bx+bw/2}" y="${sc(fl*fh)-12}" text-anchor="middle" font-size="11" font-weight="700" fill="#13262b">H</text>`;
+ s.innerHTML=g;
+}
+const roH=new ResizeObserver(drawH);roH.observe($('#hSvg'));
+
+/* ---------- equipment ---------- */
+let eqI=0;
+$('#eqChips').innerHTML=D.equip.map((e,i)=>`<button type="button" data-i="${i}">${esc(e.k)}</button>`).join('');
+function drawEq(){const e=D.equip[eqI];$('#eqBasis').textContent='Planning basis: '+e.b;$('#eqList').innerHTML=e.i.map(x=>`<li>${esc(x)}</li>`).join('');document.querySelectorAll('#eqChips button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===eqI)))}
+$('#eqChips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){eqI=+b.dataset.i;drawEq()}});drawEq();
+
+/* ---------- India licences ---------- */
+const cats=['All',...new Set(D.india.map(l=>l.c))];
+$('#lC').innerHTML=cats.map(c=>`<option>${esc(c)}</option>`).join('');
+function shownL(){const q=$('#lQ').value.toLowerCase(),c=$('#lC').value;return D.india.filter(l=>(c==='All'||l.c===c)&&(!q||JSON.stringify(l).toLowerCase().includes(q)))}
+function drawL(){const L=shownL();$('#lCount').textContent=L.length+' of '+D.india.length+' shown';
+ $('#lT').innerHTML='<thead><tr><th>Licence</th><th>Law</th><th>Issued by</th><th>Needed when</th><th>Validity and renewal</th><th>Key documents</th></tr></thead><tbody>'+L.map(l=>`<tr><td><b>${esc(l.n)}</b><br><span class="tag">${esc(l.c)}</span></td><td>${esc(l.law)}</td><td>${esc(l.a)}</td><td>${esc(l.w)}</td><td>${esc(l.v)}${l.r?`<br><span class="note">Start renewal ${l.r} days before expiry</span>`:''}</td><td>${esc(l.d)}</td></tr>`).join('')+'</tbody>'}
+$('#lQ').addEventListener('input',drawL);$('#lC').addEventListener('change',drawL);drawL();
+
+/* ---------- states ---------- */
+function drawSt(){const q=$('#stQ').value.toLowerCase();$('#stT').innerHTML='<thead><tr><th>State</th><th>Clinical establishment law</th><th>Registering authority</th><th>Main health schemes for empanelment</th></tr></thead><tbody>'+D.states.filter(s=>!q||s.join(' ').toLowerCase().includes(q)).map(s=>`<tr><td><b>${esc(s[0])}</b></td><td>${esc(s[1])}</td><td>${esc(s[2])}</td><td>${esc(s[3])}</td></tr>`).join('')+'</tbody>'}
+$('#stQ').addEventListener('input',drawSt);drawSt();
+
+/* ---------- GCC ---------- */
+let gI=0;
+$('#gChips').innerHTML=D.gcc.map((g,i)=>`<button type="button" data-i="${i}">${esc(g.k)}</button>`).join('');
+function drawG(){const g=D.gcc[gI];$('#gT').innerHTML='<thead><tr><th>Licence or approval</th><th>Authority</th><th>Scope</th></tr></thead><tbody>'+g.items.map(r=>`<tr>${r.map((c,j)=>`<td>${j?esc(c):'<b>'+esc(c)+'</b>'}</td>`).join('')}</tr>`).join('')+'</tbody>';document.querySelectorAll('#gChips button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===gI)))}
+$('#gChips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){gI=+b.dataset.i;drawG()}});drawG();
+
+/* ---------- tracker ---------- */
+const today=new Date();today.setHours(0,0,0,0);
+const iso=d=>{const x=new Date(today);x.setDate(x.getDate()+d);return x.toISOString().slice(0,10)};
+let T=LS.get('dak-trk',null);
+if(!Array.isArray(T))T=[
+ {n:'Fire NOC (example)',a:'State Fire and Emergency Services',no:'FS/2025/0412',ex:iso(-5),r:90,o:'Engineering head'},
+ {n:'PCPNDT registration (example)',a:'District Appropriate Authority',no:'PNDT/DA/118',ex:iso(40),r:60,o:'Radiology in-charge'},
+ {n:'Biomedical waste authorisation (example)',a:'State Pollution Control Board',no:'BMW-2024-77',ex:iso(300),r:120,o:'Infection control nurse'},
+ {n:'AERB licence, CT scanner (example)',a:'AERB eLORA',no:'',ex:'',r:90,o:'RSO'}];
+const save=()=>LS.set('dak-trk',T);
+function stat(t){if(!t.ex)return['No date','',null];const d=Math.round((new Date(t.ex)-today)/864e5);if(d<0)return['Expired','st-x',d];if(d<=(+t.r||0))return['Due','st-d',d];return['OK','st-o',d]}
+function drawT(){
+ const S=T.map(stat),c=k=>S.filter(s=>s[0]===k).length;
+ $('#tK').innerHTML=[[c('Expired'),'Expired'],[c('Due'),'Due for renewal'],[c('OK'),'Current'],[c('No date'),'No expiry date entered']].map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+ $('#tT').innerHTML='<thead><tr><th>Licence</th><th>Authority</th><th>Number</th><th>Expiry</th><th class="n">Lead days</th><th>Owner</th><th>Status</th><th></th></tr></thead><tbody>'+(T.length?T.map((t,i)=>{const s=S[i];return `<tr data-i="${i}"><td><input data-k="n" value="${esc(t.n)}" aria-label="Licence"></td><td><input data-k="a" value="${esc(t.a)}" aria-label="Authority"></td><td><input data-k="no" value="${esc(t.no)}" aria-label="Number"></td><td><input data-k="ex" type="date" value="${esc(t.ex)}" aria-label="Expiry date"></td><td><input data-k="r" type="number" min="0" value="${esc(t.r)}" aria-label="Lead days" style="width:80px"></td><td><input data-k="o" value="${esc(t.o)}" aria-label="Owner"></td><td class="${s[1]}" style="white-space:nowrap">${s[0]}${s[2]!==null?`<br><span class="note">${s[2]<0?(-s[2])+' days ago':s[2]+' days left'}</span>`:''}</td><td><button class="ghost" type="button" data-del="${i}" aria-label="Remove row">Remove</button></td></tr>`}).join(''):'<tr><td colspan="8">No licences yet. Add one, or add a list from the India or GCC sections.</td></tr>')+'</tbody>';
+}
+$('#tT').addEventListener('change',e=>{const k=e.target.dataset.k,tr=e.target.closest('tr');if(!k||!tr)return;T[+tr.dataset.i][k]=e.target.value;save();drawT()});
+$('#tT').addEventListener('click',e=>{const d=e.target.dataset.del;if(d!==undefined){T.splice(+d,1);save();drawT()}});
+const msg=m=>{$('#tMsg').textContent=m};
+const addRows=rows=>{let n=0;rows.forEach(r=>{if(!T.some(t=>t.n===r.n)){T.push(r);n++}});save();drawT();msg(n+' added to the tracker');location.hash='tracker'};
+$('#tNew').addEventListener('click',()=>{T.unshift({n:'New licence',a:'',no:'',ex:'',r:90,o:''});save();drawT();msg('Row added at the top')});
+$('#lAdd').addEventListener('click',()=>addRows(shownL().map(l=>({n:l.n,a:l.a,no:'',ex:'',r:l.r||30,o:''}))));
+$('#gAdd').addEventListener('click',()=>{const g=D.gcc[gI];addRows(g.items.map(r=>({n:g.k+': '+r[0],a:r[1],no:'',ex:'',r:90,o:''})))});
+$('#tClr').addEventListener('click',()=>$('#tConfirm').classList.add('on'));
+$('#tNo').addEventListener('click',()=>$('#tConfirm').classList.remove('on'));
+$('#tYes').addEventListener('click',()=>{T=[];save();drawT();$('#tConfirm').classList.remove('on');msg('Tracker cleared')});
+$('#tCsv').addEventListener('click',async()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const csv=[['Licence','Authority','Number','Expiry date','Lead days','Owner','Status'],...T.map(t=>[t.n,t.a,t.no,t.ex,t.r,t.o,stat(t)[0]])].map(r=>r.map(q).join(',')).join('\n');$('#tCsvTxt').value=csv;$('#tCsvBox').classList.add('on');try{await navigator.clipboard.writeText(csv);msg('Copied. Paste into the Google Sheet tracker.')}catch(e){msg('Select the text below and copy it.')}});
+drawT();
+
+/* ---------- sources ---------- */
+const SRC=[
+ ['Bureau of Indian Standards, National Building Code of India 2016 (SP 7), Parts 3, 4, 8 and 9. Check whether a newer edition has been notified in your state','https://www.bis.gov.in'],
+ ['NHSRC, Indian Public Health Standards 2022, Volume I (SDH and DH)','https://nhsrcindia.org/sites/default/files/Volume%201_SDH-DH_0.pdf'],
+ ['NHSRC, Guidelines on Critical Care Hospital Block under PM-ABHIM, 2022','https://nhsrcindia.org/sites/default/files/Guidelines%20on%20Critical%20Care%20Hospital%20Block-PM-ABHIM_2022.pdf'],
+ ['Bureau of Energy Efficiency, Energy Conservation Building Code 2017','https://beeindia.gov.in'],
+ ['IGBC Green Healthcare rating','https://igbc.in'],
+ ['GRIHA Council','https://www.grihaindia.org'],
+ ['MoHUA, Harmonised Guidelines and Standards for Universal Accessibility in India 2021','https://mohua.gov.in'],
+ ['Ministry of Civil Aviation, Height Restrictions for Safeguarding of Aircraft Operations Rules 2015 (GSR 751(E)) and 2023 amendment','https://civilaviation.gov.in/sites/default/files/2023-12/Ministry%20of%20Civil%20Aviation%20%28Height%20Restrictions%20for%20Safeguarding%20of%20Aircraft%20Operations%29%20Second%20Amendment%20Rules%2C%202023.pdf'],
+ ['AAI NOCAS portal for height clearance','https://nocas2.aai.aero'],
+ ['Clinical Establishments Act 2010 portal, MoHFW','https://clinicalestablishments.mohfw.gov.in'],
+ ['CDSCO, Drugs and Cosmetics Rules Part X-B (blood centres) with GSR 166(E) of 11 March 2020','https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadBloodBank/Guidelines_for_blood_bank-merged-with-GSR-166E-dated-11.03.2020.pdf'],
+ ['PC&PNDT Act 1994 and Rules 1996 (India Code)','https://www.indiacode.nic.in/bitstream/123456789/13676/1/pcnpndtnotification.pdf'],
+ ['Transplantation of Human Organs and Tissues Rules (registration valid 5 years, renew 3 months before expiry)','https://notto.mohfw.gov.in'],
+ ['AERB eLORA licensing for medical radiation facilities','https://elora.aerb.gov.in'],
+ ['CPCB, Bio-Medical Waste Management Rules 2016 and amendments','https://cpcb.nic.in'],
+ ['NABH (QCI), hospital accreditation standards and application process','https://nabh.co'],
+ ['Dubai Health Authority, health facility licensing','https://www.dha.gov.ae'],
+ ['Department of Health Abu Dhabi','https://www.doh.gov.ae'],
+ ['UAE Ministry of Health and Prevention','https://mohap.gov.ae'],
+ ['Bahrain National Health Regulatory Authority','https://www.nhra.bh'],
+ ['Oman Ministry of Health','https://moh.gov.om'],
+ ['Saudi Ministry of Health and CBAHI','https://www.moh.gov.sa'],
+ ['Qatar Ministry of Public Health','https://www.moph.gov.qa']];
+$('#srcL').innerHTML=SRC.map(s=>`<li><a href="${esc(s[1])}">${esc(s[0])}</a></li>`).join('');
+}</script>
+<script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))}</script>
+</body></html>
