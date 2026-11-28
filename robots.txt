@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
 Sitemap: https://dhanistabattula-tech.github.io/sitemap.xml
