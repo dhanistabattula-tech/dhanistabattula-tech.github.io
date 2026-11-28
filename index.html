@@ -339,6 +339,26 @@ img,svg{-webkit-user-drag:none}
 .wb-me .seg button{min-width:38px}
 .wb-code{min-width:54px;text-align:center}
 /*/WBCSS*/
+
+/*SVCCSS*/
+.sv-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:18px 0 12px}
+.sv-tools input{font:16px "Open Sans",sans-serif;padding:11px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:min(440px,100%)}
+.sv-areas{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.sv-areas button{font:600 13.5px "Open Sans",sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.sv-areas button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.sv-areas button:focus-visible,.sv-ask:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.sv-grid{columns:3 320px;column-gap:18px}
+.sv-card{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:12px;padding:16px 18px;margin:0 0 18px;display:block}
+.sv-card h3{font-size:17px;margin:0 0 4px}.sv-card .sv-more{font-size:13px;font-weight:700;color:var(--gold2);text-decoration:none}
+.sv-card ul{list-style:none;margin:10px 0 0;padding:0}
+.sv-card li{padding:9px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:start}
+.sv-card li b{font-size:14.5px}.sv-card li span{grid-column:1;font-size:13.5px;color:var(--mute)}
+.sv-ask{grid-column:2;grid-row:1/span 2;align-self:center;font:700 12.5px Montserrat;border:1px solid var(--teal);color:var(--teal);background:transparent;border-radius:8px;min-height:36px;padding:0 10px;cursor:pointer;white-space:nowrap}
+:root .sv-ask{color:light-dark(#17497f,#8fb8e8);border-color:currentColor}
+.sv-ask:hover{background:var(--teal2)}
+mark{background:#ffe2a8;color:inherit;border-radius:2px}
+@media(max-width:600px){.sv-areas{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}.sv-areas button{flex:none}}
+/*/SVCCSS*/
 /* polish */
 nav,.hero{padding-inline:max(5vw,16px,calc((100% - 1240px)/2))}
 .pl.plc{background:var(--teal);color:#fff;border-top-color:var(--gold)}.pl.plc p{color:#dbe6f3}.pl.plc .pi1{color:#ffc46b;font-size:15px;letter-spacing:.06em;text-transform:uppercase}
@@ -405,6 +425,7 @@ section h2{position:relative;padding-bottom:14px}section h2::after{content:"";po
       <a class="pl" href="#licensing"><span class="pi1">07</span><h3>Legal and licensing</h3><p>Registrations, statutory licences and renewals for India and the Gulf.</p></a>
       <a class="pl plc" href="#check"><span class="pi1">Start here</span><h3>Not sure where to begin?</h3><p>Take the free eight-question readiness check and get a clear first step.</p></a>
     </div>
+    <p style="margin-top:20px"><a class="btn teal" href="#all-services">See all 79 services in one place</a></p>
   </div>
 </section>
 <section class="band tint">
@@ -432,6 +453,16 @@ section h2{position:relative;padding-bottom:14px}section h2::after{content:"";po
   </div>
 </section>
 
+
+<!--SVC--><section class="band" id="all-services">
+  <div class="in">
+    <h2>Every healthcare consulting service, one consultancy</h2>
+    <p class="lead">79 services across 17 areas, from a first licence to international accreditation, delivered by one DAK team. Search, or pick an area, then ask about any service.</p>
+    <div class="sv-tools"><input type="search" id="svq" placeholder="Search services, for example costing, ICU, JCI" aria-label="Search services"><span class="note" id="svn" aria-live="polite"></span></div>
+    <div class="sv-areas" id="sva" role="group" aria-label="Filter by area"></div>
+    <div class="sv-grid" id="svg"></div>
+  </div>
+</section><!--/SVC-->
 <section class="band tint" id="how">
   <div class="in">
     <h2>How an engagement works</h2>
@@ -850,7 +881,7 @@ section h2{position:relative;padding-bottom:14px}section h2::after{content:"";po
 <footer class="band"><div class="in">
   <div><h3>DAK HealthCare Consultancy Pvt. Ltd</h3><p>Reliably different. Accreditation, biomedical equipment, finance and operations advisory for hospitals in India and the Gulf.</p></div>
   <div><h3>Platform</h3><a href="#quality">Quality &amp; Accreditation</a><a href="#financial">Financial</a><a href="#operations">Process, Lean and Six Sigma</a><a href="#engineering">Engineering and biomedical</a><a href="#education">Education and training</a><a href="#insurance-pillar">Insurance and empanelment</a><a href="#licensing">Legal and licensing</a><a href="#faq">FAQs</a></div>
-  <div><h3>Get started</h3><a href="#check">Free readiness check</a><a href="#contact">Book a consultation</a><a href="#about">About DAK</a></div>
+  <div><h3>Get started</h3><a href="#all-services">All services</a><a href="#check">Free readiness check</a><a href="#contact">Book a consultation</a><a href="#about">About DAK</a></div>
   <div><h3>Legal</h3><a href="#terms">Terms of use</a><a href="#privacy">Privacy notice</a><a href="#disclaimer">Disclaimer and trademarks</a><a href="#company">Company information</a></div>
 </div><div class="in fine">© 2018 to 2026 DAK HealthCare Consultancy Pvt. Ltd, Chennai. All rights reserved. All text, designs, tools, logos and graphics on this site are the property of DAK and may not be copied, reproduced or republished without written permission. NABH, NABL, JCI, NQAS, EIAC, NHRA and other names are trademarks of their respective owners and are used only to describe services; DAK is not affiliated with or endorsed by any accrediting body. See <a href="#terms" style="display:inline">Terms of use</a> and <a href="#privacy" style="display:inline">Privacy notice</a>.</div></footer>
 
@@ -1249,5 +1280,21 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-wb]');if(!
 draw();
 })();
 /*/WBJS*/</script>
+
+<script>/*SVCJS*/(function(){const D=[["Quality and accreditation", "#quality", [["NABH accreditation", "Full, Entry Level and SHCO, from gap study to final assessment and surveillance."], ["NABH speciality certifications", "Stroke, emergency, nursing excellence and other NABH certification programmes."], ["JCI accreditation", "Baseline survey, tracer mock surveys and full readiness for the 8th edition."], ["NHRA Bahrain accreditation", "Element-by-element readiness against the 2024 hospital standards."], ["CBAHI, Oman MOH and EIAC", "Gulf national accreditation and laboratory accreditation readiness."], ["NABL and ISO 15189", "Laboratory quality systems, validation, IQC and EQA."], ["NQAS, LaQshya and MusQan", "Public facility certification for district hospitals, CHCs, PHCs and labour rooms."], ["ISO 9001, 14001 and 45001", "Management system certification for hospitals and support services."], ["Mock surveys and tracers", "Independent survey-style audits before the real assessment."], ["Clinical audit programme", "Topic selection, criteria, sampling, analysis, report and re-audit."]]], ["Patient safety and clinical governance", "#quality-kpi", [["Patient safety programme", "Incident reporting, RCA, CAPA and a just culture."], ["Clinical governance framework", "Committees, mortality and morbidity reviews and clinical pathways."], ["Quality indicators and dashboards", "Indicator selection, definitions, data validation and monthly reports."], ["Infection prevention and control", "IPC programme, surveillance, CSSD and antimicrobial stewardship."], ["Medication safety", "Formulary, high-alert medicines, LASA control and pharmacovigilance."]]], ["Strategy and growth", "#financial", [["Strategic and business planning", "Five-year plans, service-line strategy and board reporting."], ["Feasibility and detailed project reports", "Bank-ready DPRs for new hospitals and expansions."], ["Market and catchment study", "Demand, competition, referral patterns and service gaps."], ["Mergers, acquisitions and valuation", "Due diligence, valuation and integration of hospitals and clinics."], ["Turnaround of loss-making hospitals", "Diagnosis, rescue plan and month-by-month recovery."]]], ["New hospital set-up and commissioning", "#planning", [["Hospital planning and design brief", "Bed mix, space programme, zoning and patient flow."], ["Pre-commissioning and opening", "Licences, recruitment, SOPs, equipment and opening-day readiness."], ["Green and energy-efficient hospitals", "Energy, water and green building design and certification."], ["Medical equipment planning", "Room-by-room equipment lists, specifications and budgets."], ["Expansion and conversion projects", "New wings, ICUs, OTs and conversions without disrupting care."]]], ["Finance, costing and revenue", "#fin-tools", [["Activity-based costing", "True cost of packages, procedures and departments."], ["Package pricing and tariffs", "Pricing for cash, insurance, schemes and corporates."], ["Revenue cycle management", "Billing, claims, deductions, denials and debtor days."], ["Cost reduction programme", "Pharmacy, consumables, manpower and utility savings without cutting care."], ["Budgets, MIS and dashboards", "Monthly MIS, budgets and doctor and department profitability."]]], ["Operations, Lean and Six Sigma", "#operations", [["Patient flow and bed management", "OPD, admission, discharge and emergency flow."], ["Operating theatre efficiency", "Scheduling, first-case starts, turnaround and cancellations."], ["Lean and Six Sigma projects", "DMAIC projects with measured results and Green Belt coaching."], ["SOPs and process redesign", "Department SOPs your staff will actually follow."], ["Support services", "Housekeeping, laundry, dietary, CSSD, security and transport."]]], ["Engineering and biomedical", "#engineering", [["Biomedical equipment management", "Inventory, PPM, calibration, uptime and condemnation."], ["Equipment procurement and tenders", "Technical specifications, evaluation and AMC/CMC review."], ["Facility and utility management", "Electrical, HVAC, medical gases, water and fire safety."], ["AERB and radiation safety", "Licensing, shielding, dosimetry and QA for imaging."], ["Fire and life safety", "Fire plans, drills, evacuation and civil defence readiness."]]], ["Digital health and information", "#ops-tools", [["HIS and EMR selection", "Requirements, vendor evaluation and go-live support."], ["Medical records and coding", "Record standards, audits, ICD coding and retention."], ["Telemedicine set-up", "Teleconsultation services, workflows and compliance."], ["Data protection and information governance", "Confidentiality, access control and data protection policies."], ["Analytics and KPI dashboards", "Automated dashboards for leadership and departments."]]], ["People, HR and leadership", "#education", [["Manpower planning", "Staffing norms, rosters and skill mix by department."], ["Credentialing and privileging", "Medical staff bylaws, verification and privileges."], ["HR policies and systems", "Recruitment, induction, appraisal and staff health."], ["Leadership development", "Coaching for owners, CEOs, medical and nursing directors."], ["Staff engagement and culture", "Safety culture surveys and engagement action plans."]]], ["Education and training", "#courses", [["Accreditation training", "Chapter-wise NABH, JCI and NHRA training for every level."], ["Internal auditor courses", "Train your own quality team to audit and report."], ["Lean Six Sigma Yellow and Green Belt", "Practical courses with a live project."], ["Patient safety and IPC workshops", "Hands-on workshops for clinical teams."], ["Hospital management short courses", "Finance, operations and quality for managers."]]], ["Insurance and empanelment", "#insurance-pillar", [["Insurer and TPA empanelment", "Files, tariff negotiation and agreement review."], ["PM-JAY and government schemes", "Empanelment and claims for PM-JAY, CGHS, ECHS and state schemes."], ["Corporate tie-ups", "Corporate health contracts and wellness packages."], ["Claims and pre-authorisation desk", "Desk set-up, documentation and staff training."]]], ["Legal, licensing and compliance", "#licensing", [["Licence and registration management", "Clinical establishment, fire, pollution, BMW, drug and blood bank licences."], ["Statutory compliance audit", "Labour, environment, PCPNDT, MTP and other healthcare laws."], ["Renewal calendar", "Every licence tracked with owners and reminders."], ["Medico-legal risk and consent", "Consent, documentation and complaint handling to reduce legal risk."], ["GCC facility licensing", "Licensing support for NHRA, DHA, DoH, MOH and other regulators."]]], ["Patient experience and marketing", "#services", [["Patient experience programme", "Surveys, complaint analysis, service recovery and front-office training."], ["Ethical hospital marketing", "Brand, digital presence and referral doctor programmes."], ["Online reputation", "Google reviews, response guidelines and patient stories."], ["Service excellence training", "Communication and etiquette for all patient-facing staff."]]], ["Medical tourism and international patients", "#contact", [["International patient department", "Set-up, pricing, coordination and aftercare."], ["Facilitator and partner network", "Agreements with facilitators, insurers and embassies."], ["International accreditation for medical travel", "JCI readiness and the patient experience international patients expect."]]], ["Public health and government programmes", "#guides", [["Government hospital quality programmes", "NQAS, Kayakalp, LaQshya and MusQan support."], ["Public-private partnership projects", "PPP design, bid support and performance monitoring."], ["Health department advisory", "Programme design, monitoring frameworks and capacity building."]]], ["Research and ethics", "#quality", [["Ethics committee set-up", "Constitution, SOPs and registration of institutional ethics committees."], ["Clinical research readiness", "Site readiness, GCP training and research governance."]]], ["Sustainability and environment", "#energy", [["Energy and water audits", "Find and cut utility waste with payback calculations."], ["Biomedical waste management", "Segregation, handling, contracts and compliance."], ["Green hospital certification", "Readiness for green building and environmental certifications."]]]];
+const E=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let area=-1,q='';const g=document.getElementById('svg'),a=document.getElementById('sva'),n=document.getElementById('svn'),qi=document.getElementById('svq');
+const hl=t=>{const e=E(t);if(!q)return e;const i=e.toLowerCase().indexOf(E(q).toLowerCase());return i<0?e:e.slice(0,i)+'<mark>'+e.slice(i,i+E(q).length)+'</mark>'+e.slice(i+E(q).length)};
+function draw(){a.innerHTML=`<button type="button" data-a="-1" aria-pressed="${area<0}">All areas</button>`+D.map((x,i)=>`<button type="button" data-a="${i}" aria-pressed="${area===i}">${E(x[0])}</button>`).join('');
+ const ql=q.toLowerCase();let c=0;
+ g.innerHTML=D.map((x,i)=>{if(area>=0&&area!==i)return'';const L=x[2].filter(s=>!ql||(x[0]+' '+s[0]+' '+s[1]).toLowerCase().includes(ql));if(!L.length)return'';c+=L.length;
+  return `<article class="sv-card"><h3>${E(x[0])}</h3><a class="sv-more" href="${x[1]}">See tools and details</a><ul>${L.map(s=>`<li><b>${hl(s[0])}</b><span>${hl(s[1])}</span><button type="button" class="sv-ask" data-s="${E(s[0])}">Ask</button></li>`).join('')}</ul></article>`}).join('')||'<p>No service matches. Ask us anyway: if a hospital needs it, DAK can help.</p>';
+ n.textContent=c+' service'+(c===1?'':'s')}
+a.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;area=+b.dataset.a;draw()});
+qi.addEventListener('input',e=>{q=e.target.value.trim();draw()});
+g.addEventListener('click',e=>{const b=e.target.closest('.sv-ask');if(!b)return;const sel=document.getElementById('s'),m=document.getElementById('m'),v=b.dataset.s;
+ if(sel){let o=[...sel.options].find(x=>x.text===v);if(!o){o=document.createElement('option');o.text=v;sel.prepend(o)}sel.value=v}
+ if(m&&!m.value)m.value='I would like to know more about: '+v+'.';document.getElementById('contact').scrollIntoView({behavior:'smooth'});setTimeout(()=>{const f=document.getElementById('s');if(f)f.focus({preventScroll:true})},600)});
+draw()})();/*/SVCJS*/</script>
 <script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))}</script>
 </body></html>
